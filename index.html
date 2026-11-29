@@ -1,0 +1,3011 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanem &amp; Barış — 7 Temmuz Düğün Davetiyesi</title>
+
+  <!-- Google Fonts: Tam Türkçe (latin-ext: Ç, Ğ, İ, ı, Ö, Ş, Ü) destekli sıcak bahçe yazı tipleri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FDFBF5',
+            paperDark: '#16212E',
+            garden: '#4A7C59',
+            gardenLight: '#7FB069',
+            gardenSoft: '#E3F0DF',
+            suitNavy: '#2B3A55',
+            bulbYellow: '#F4C95D',
+            flagCoral: '#E05A47',
+            flagSky: '#5B9BD5',
+          },
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            hand: ['Caveat', 'cursive'],
+            sans: ['Nunito', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       TEMEL TEMA & GÜNDÜZ / GECE BAHÇESİ DEĞİŞKENLERİ
+       ========================================================= */
+    :root {
+      --bg-page: #FDFBF5;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F4F8F0;
+      --text-main: #2B3A55;
+      --text-muted: #5A6B82;
+      --border-ink: #2B3A55;
+      --shadow-ink: #2B3A55;
+      --paper-dot: rgba(74, 124, 89, 0.11);
+    }
+
+    body.night-mode {
+      --bg-page: #141F2E;
+      --bg-card: #1D2C40;
+      --bg-soft: #24364E;
+      --text-main: #FDFBF5;
+      --text-muted: #B8C7D9;
+      --border-ink: #F4C95D;
+      --shadow-ink: rgba(244, 201, 93, 0.35);
+      --paper-dot: rgba(244, 201, 93, 0.08);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Nunito', sans-serif;
+      background-image: radial-gradient(var(--paper-dot) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      transition: background-color 0.6s ease, color 0.5s ease;
+      overflow-x: hidden;
+    }
+
+    /* El çizimi / İllüstrasyon sıcaklığı veren kart stili */
+    .story-card {
+      background-color: var(--bg-card);
+      border: 2.5px solid var(--border-ink);
+      border-radius: 1.75rem;
+      box-shadow: 6px 6px 0px var(--shadow-ink);
+      transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.4s ease, transform 0.25s ease;
+    }
+
+    .story-soft {
+      background-color: var(--bg-soft);
+      border: 2px solid var(--border-ink);
+      border-radius: 1.25rem;
+      transition: background-color 0.5s ease, border-color 0.5s ease;
+    }
+
+    .btn-comic {
+      border: 2px solid var(--border-ink);
+      box-shadow: 3px 3px 0px var(--shadow-ink);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-comic:hover:not(:disabled) {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 5px 5px 0px var(--shadow-ink);
+    }
+
+    .btn-comic:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--shadow-ink);
+    }
+
+    .btn-comic:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Rüzgarda sallanan üçgen bayrak süslemeleri */
+    @keyframes swayBunting {
+      0%, 100% { transform: rotate(-1.2deg) translateY(0px); }
+      50% { transform: rotate(1.2deg) translateY(2px); }
+    }
+    .bunting-sway {
+      transform-origin: top center;
+      animation: swayBunting 5.5s ease-in-out infinite;
+    }
+
+    /* Bahçe ampulleri parlama animasyonu */
+    @keyframes bulbTwinkle {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(244, 201, 93, 0.7)); opacity: 0.92; }
+      50% { filter: drop-shadow(0 0 16px rgba(244, 201, 93, 1)); opacity: 1; }
+    }
+    .garden-bulb {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      animation: bulbTwinkle 3.2s ease-in-out infinite;
+    }
+    body.night-mode .garden-bulb {
+      filter: drop-shadow(0 0 18px rgba(244, 201, 93, 1));
+    }
+    .garden-bulb:hover {
+      transform: scale(1.28);
+    }
+    .bulb-pop {
+      transform: scale(1.55) !important;
+      filter: drop-shadow(0 0 26px #FFE57F) !important;
+    }
+
+    /* Disko bahçe modu */
+    @keyframes discoBulb {
+      0% { fill: #E05A47; filter: drop-shadow(0 0 16px #E05A47); }
+      25% { fill: #5B9BD5; filter: drop-shadow(0 0 16px #5B9BD5); }
+      50% { fill: #7FB069; filter: drop-shadow(0 0 16px #7FB069); }
+      75% { fill: #F4C95D; filter: drop-shadow(0 0 16px #F4C95D); }
+      100% { fill: #E05A47; filter: drop-shadow(0 0 16px #E05A47); }
+    }
+    .disco-active .bulb-glass {
+      animation: discoBulb 0.55s linear infinite !important;
+    }
+
+    /* Jöle parti dansı efekti */
+    @keyframes jellyDance {
+      0%, 100% { transform: scale(1, 1) rotate(0deg); }
+      20% { transform: scale(1.04, 0.96) rotate(-1.2deg); }
+      40% { transform: scale(0.96, 1.04) rotate(1.2deg); }
+      60% { transform: scale(1.03, 0.97) rotate(-0.8deg); }
+      80% { transform: scale(0.98, 1.02) rotate(0.8deg); }
+    }
+    .jelly-party .story-card {
+      animation: jellyDance 0.65s ease-in-out infinite;
+    }
+
+    /* İllüstrasyon tıklama zıplaması */
+    @keyframes heroPop {
+      0% { transform: scale(1) rotate(0deg); }
+      30% { transform: scale(1.05) rotate(-2deg); }
+      65% { transform: scale(0.98) rotate(2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .hero-pop {
+      animation: heroPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Konuşma balonu animasyonu */
+    @keyframes bubblePop {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.7) rotate(-4deg); }
+      60% { opacity: 1; transform: translate(-50%, -4px) scale(1.05) rotate(1deg); }
+      100% { opacity: 1; transform: translate(-50%, 0px) scale(1) rotate(0deg); }
+    }
+    .speech-bubble {
+      animation: bubblePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Arka plan yaprakları ve gece ateşböcekleri */
+    @keyframes leafDrift {
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.72; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(110vh) translateX(65px) rotate(320deg); opacity: 0; }
+    }
+    .ambient-leaf {
+      position: fixed;
+      top: -40px;
+      pointer-events: none;
+      z-index: 1;
+      animation: leafDrift linear infinite;
+    }
+
+    @keyframes fireflyGlow {
+      0%, 100% { transform: translate(0, 0) scale(0.75); opacity: 0.25; }
+      25% { transform: translate(24px, -28px) scale(1.25); opacity: 1; }
+      50% { transform: translate(-18px, -48px) scale(0.9); opacity: 0.55; }
+      75% { transform: translate(30px, -18px) scale(1.3); opacity: 0.95; }
+    }
+    .firefly {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #FFF59D 0%, #F4C95D 55%, rgba(244, 201, 93, 0) 100%);
+      box-shadow: 0 0 12px 4px rgba(244, 201, 93, 0.75);
+      pointer-events: none;
+      z-index: 2;
+      animation: fireflyGlow ease-in-out infinite;
+    }
+
+    /* Yağmur / konfeti parçacıkları */
+    @keyframes rainDrop {
+      0% { transform: translateY(-60px) rotate(0deg) scale(0.9); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg) scale(1.1); opacity: 0; }
+    }
+    .rain-item {
+      position: fixed;
+      top: -50px;
+      pointer-events: none;
+      z-index: 60;
+      user-select: none;
+      animation: rainDrop linear forwards;
+    }
+
+    /* Sihirli bahçe fırçası izi */
+    @keyframes trailFade {
+      0% { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 1; }
+      50% { transform: translate(-50%, -70%) scale(1.2) rotate(18deg); opacity: 0.95; }
+      100% { transform: translate(-50%, -115%) scale(0.5) rotate(-18deg); opacity: 0; }
+    }
+    .brush-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 55;
+      font-size: 22px;
+      animation: trailFade 0.95s ease-out forwards;
+    }
+
+    /* Şampanya patlaması */
+    @keyframes burstFly {
+      0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot)); opacity: 0; }
+    }
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 65;
+      animation: burstFly 1.35s cubic-bezier(0.16, 0.88, 0.32, 1) forwards;
+    }
+
+    /* Özel scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(74, 124, 89, 0.45); border-radius: 999px; }
+
+    /* Gece modunda metin yardımcıları */
+    .text-muted-theme { color: var(--text-muted); }
+    .border-theme { border-color: var(--border-ink); }
+    .bg-card-theme { background-color: var(--bg-card); }
+    .bg-soft-theme { background-color: var(--bg-soft); }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-bulbYellow selection:text-suitNavy">
+
+  <!-- ARKA PLAN PARÇACIK KATMANI (Yapraklar / Ateşböcekleri) -->
+  <div id="ambientLayer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+  <!-- ÜST DEKORATİF BAHÇE SÜSLEMELERİ (BAYRAKLAR + TIKLANABİLİR IŞIK ZİNCİRİ) -->
+  <header class="relative w-full overflow-hidden pt-0 pb-2 z-20">
+    <!-- Üçgen Renkli Bayraklar SVG -->
+    <div class="w-full bunting-sway pointer-events-none select-none">
+      <svg viewBox="0 0 1200 78" preserveAspectRatio="none" class="w-full h-12 sm:h-16 md:h-20 block">
+        <path d="M 0,10 Q 300,56 600,18 T 1200,12" fill="none" stroke="#2B3A55" stroke-width="3" />
+        <!-- Sol yarı bayraklar -->
+        <polygon points="35,18 90,26 55,62" fill="#E05A47" stroke="#2B3A55" stroke-width="2.2" />
+        <polygon points="105,29 162,36 128,72" fill="#5B9BD5" stroke="#2B3A55" stroke-width="2.2" />
+        <polygon points="178,38 236,41 206,75" fill="#F4C95D" stroke="#2B3A55" stroke-width="2.2" />
+        <polygon points="252,41 312,41 282,76" fill="#7FB069" stroke="#2B3A55" stroke-width="2.2" />
+        <polygon points="328,40 386,36 360,72" fill="#E05A47" stroke="#2B3A55" stroke-width="2.2" />
+        <polygon points="402,35 460,29 434,66" fill="#FDFBF5" stroke="#2B3A55" stroke-width="2.2" />
+        <polygon points="476,27 532,20 508,58" fill="#5B9BD5" stroke="#2B3A55" stroke-width="2.2" />
+        <polygon points="548,19 602,17 576,55" fill="#F4C95D" stroke="#2B3A55" stroke-width="2.2" />
+        <!-- Sağ yarı bayraklar -->
+        <polygon points="620,18 678,24 646,60" fill="#7FB069" stroke="#2B3A55" stroke-width="2.2" />
+        <polygon points="694,25 752,32 720,68" fill="#E05A47" stroke="#2B3A55" stroke-width="2.2" />
+        <polygon points="768,33 826,37 796,74" fill="#5B9BD5" stroke="#2B3A55" stroke-width="2.2" />
+        <polygon points="842,38 902,38 872,75" fill="#F4C95D" stroke="#2B3A55" stroke-width="2.2" />
+        <polygon points="918,37 976,34 948,70" fill="#FDFBF5" stroke="#2B3A55" stroke-width="2.2" />
+        <polygon points="992,32 1050,26 1024,64" fill="#7FB069" stroke="#2B3A55" stroke-width="2.2" />
+        <polygon points="1066,24 1122,18 1098,55" fill="#E05A47" stroke="#2B3A55" stroke-width="2.2" />
+        <polygon points="1136,16 1188,12 1164,48" fill="#5B9BD5" stroke="#2B3A55" stroke-width="2.2" />
+      </svg>
+    </div>
+
+    <!-- İnteraktif Bahçe Ampul Zinciri (Tıklayınca parlayıp kıvılcım saçar!) -->
+    <div id="stringLightsWrap" class="w-full -mt-3 sm:-mt-5">
+      <svg viewBox="0 0 1200 66" class="w-full h-11 sm:h-14 overflow-visible" id="stringLightsSvg">
+        <path d="M 0,8 Q 200,48 400,14 T 800,16 T 1200,8" fill="none" stroke="#2B3A55" stroke-width="2.5" stroke-dasharray="4 2" />
+        <!-- JS ile etkileşimli ampuller yerleştirilecek -->
+      </svg>
+    </div>
+  </header>
+
+  <!-- ÖNİZLEME MODU BİLGİ ŞERİDİ (Ev sahibi bir davetiyeyi önizlerken çıkar) -->
+  <div id="previewModeBar" class="hidden sticky top-2 z-40 max-w-xl mx-auto px-3 mb-2">
+    <div class="bg-suitNavy text-paper border-2 border-bulbYellow rounded-2xl px-4 py-2.5 shadow-lg flex items-center justify-between gap-2 text-sm">
+      <span class="font-bold truncate">👁️ Önizleme: <span id="previewInviteName" class="text-bulbYellow"></span></span>
+      <button onclick="returnToAdminFromPreview()" class="shrink-0 bg-bulbYellow text-suitNavy font-bold px-3 py-1 rounded-xl text-xs hover:brightness-105 transition">
+        Çift Paneline Dön 🔐
+      </button>
+    </div>
+  </div>
+
+  <!-- YÜZEN EĞLENCE & KONTROL BARI -->
+  <nav class="sticky top-2 z-30 max-w-3xl mx-auto px-3 mb-4">
+    <div class="bg-card-theme/95 backdrop-blur-md border-2 border-theme rounded-2xl px-2.5 py-2 shadow-md flex flex-wrap items-center justify-center sm:justify-between gap-2">
+      <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+        <!-- Gündüz / Gece Bahçesi Modu -->
+  <!-- YÜZEN EĞLENCE & KONTROL BARI (Yalnızca eğlenceli tema ve efekt kontrolleri) -->
+  <nav class="sticky top-2 z-30 max-w-3xl mx-auto px-3 mb-4">
+    <div class="bg-card-theme/95 backdrop-blur-md border-2 border-theme rounded-2xl px-2.5 py-2 shadow-md flex flex-wrap items-center justify-center sm:justify-between gap-2">
+      <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+        <!-- Gündüz / Gece Bahçesi Modu -->
+        <button id="btnThemeToggle" onclick="toggleGardenMode()" class="btn-comic bg-soft-theme px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 min-h-[38px]" title="Güneşli Bahçe / Ateşböcekli Gece Bahçesi">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Gece Modu</span>
+        </button>
+
+        <!-- Havalı Gözlük & Zafer İşareti Yağmuru -->
+        <button onclick="triggerCoolMode()" class="btn-comic bg-bulbYellow text-suitNavy px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 min-h-[38px]">
+          <span>😎✌️</span>
+          <span>Havalı Mod</span>
+        </button>
+
+        <!-- Garip Bir Şey Yap Butonu -->
+        <button id="btnWeirdEffect" onclick="triggerWeirdEffect()" class="btn-comic bg-flagCoral text-white px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 min-h-[38px]">
+          <span>🎲</span>
+          <span>Garip Bir Şey Yap</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <!-- Ses Aç / Kapa -->
+        <button id="btnSoundToggle" onclick="toggleSound()" class="btn-comic bg-soft-theme px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold min-h-[38px] flex items-center gap-1" title="Ses Efektleri">
+          <span id="soundIcon">🔊</span>
+          <span class="hidden sm:inline text-xs">Ses</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SİHİRLİ BAHÇE FIRÇASI AKTİF GÖSTERGESİ -->
+  <div id="brushModeBanner" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-garden text-white border-2 border-suitNavy rounded-full px-4 py-2 shadow-xl flex items-center gap-3 text-sm font-bold">
+    <span>🌸 Sihirli Bahçe Fırçası Aktif! Ekranda gezdir!</span>
+    <button onclick="stopBrushMode()" class="bg-white text-suitNavy rounded-full px-2.5 py-0.5 text-xs font-extrabold">Kapat</button>
+  </div>
+
+  <!-- ANA İÇERİK ALANI -->
+  <main class="relative z-10 max-w-3xl mx-auto px-4 pb-16 space-y-7">
+
+    <!-- KİŞİYE ÖZEL KARŞILAMA BANDI (Davetiye kodu aktifse görünür) -->
+    <section id="personalWelcomeBanner" class="hidden story-card bg-gardenSoft/95 dark:bg-garden/30 p-4 sm:p-5 text-center relative overflow-hidden">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="text-center sm:text-left">
+          <span class="inline-block bg-garden text-white text-xs font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full mb-1">
+            💌 Size Özel Davetiye
+          </span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold leading-snug">
+            Sevgili <span id="welcomeGuestGroupName" class="text-flagCoral underline decoration-wavy decoration-bulbYellow underline-offset-4"></span>, düğünümüze hoş geldiniz! 🎉
+          </h2>
+          <p class="text-xs sm:text-sm text-muted-theme mt-0.5">
+            Aşağıdaki katılım bölümünden kimlerin geleceğini seçebilir, kişi ekleyip çıkarabilirsiniz.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="#rsvpSection" class="btn-comic bg-garden text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl">
+            Katılım Bildir ↓
+          </a>
+          <button onclick="clearActiveInvite()" class="text-xs font-bold underline text-muted-theme hover:text-flagCoral px-2 py-1" title="Genel davetiyeye dön">
+            Kod Değiştir
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KAHRAMAN (HERO) DAVETİYE KARTI -->
+    <section class="story-card p-5 sm:p-8 text-center relative overflow-visible">
+      <!-- Üst Köşe Küçük Süslemeler -->
+      <div class="flex items-center justify-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-widest text-garden mb-2">
+        <span>🌿</span>
+        <span>Kaya &amp; Işın Ailelerinin Düğünü</span>
+        <span>🌿</span>
+      </div>
+
+      <!-- Gelin & Damat İsimleri -->
+      <h1 class="font-display text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-none mb-2">
+        Sanem <span class="font-hand text-flagCoral text-5xl sm:text-6xl">&amp;</span> Barış
+      </h1>
+      <p class="font-hand text-2xl sm:text-3xl text-garden font-bold mb-5">
+        “Gözlükleri taktık, en güzel günümüze bekliyoruz! ✌️”
+      </p>
+
+      <!-- GELİN & DAMAT İLLÜSTRASYONU (TIKLANABİLİR + KONUŞMA BALONLU) -->
+      <div class="relative max-w-md mx-auto my-4 group">
+        <!-- Rastgele Komik Konuşma Balonu -->
+        <div id="heroSpeechBubble" class="hidden speech-bubble absolute -top-6 left-1/2 -translate-x-1/2 z-30 bg-white text-suitNavy border-2 border-suitNavy rounded-2xl px-4 py-2 shadow-lg font-display font-bold text-sm sm:text-base whitespace-nowrap max-w-[92vw] truncate">
+          <span id="heroSpeechText">Gözlükler takıldı, piste iniyoruz! 😎</span>
+          <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-white border-r-2 border-b-2 border-suitNavy rotate-45"></div>
+        </div>
+
+        <!-- İllüstrasyon Çerçevesi -->
+        <div id="heroImageCard" onclick="onHeroCoupleClick()" role="button" tabindex="0" aria-label="Sanem ve Barış illüstrasyonuna tıkla"
+             class="relative cursor-pointer rounded-3xl border-[3px] border-theme overflow-hidden bg-gardenSoft shadow-[6px_6px_0px_var(--shadow-ink)] transition-transform duration-300 hover:scale-[1.015] active:scale-[0.98]">
+          
+          <!-- Kullanıcının Paylaştığı Gelin & Damat Görseli -->
+          <img
+            id="coupleHeroImg"
+            src="Cif.jpg"
+            alt="Sanem ve Barış Bahçe Düğünü İllüstrasyonu"
+            class="w-full h-auto object-cover block select-none"
+            onerror="handleHeroImageFallback()"
+          />
+
+          <!-- Eğer dosya yüklenemezse gösterilecek el çizimi tarzı yedek SVG illüstrasyon -->
+          <div id="coupleHeroFallback" class="hidden w-full aspect-square bg-gradient-to-b from-[#E8F4E5] via-[#FDFBF5] to-[#D8EAD2] flex flex-col items-center justify-center p-6 text-suitNavy">
+            <svg viewBox="0 0 320 260" class="w-full max-w-[280px] h-auto">
+              <!-- Ağaç yaprakları -->
+              <circle cx="55" cy="48" r="46" fill="#7FB069" stroke="#2B3A55" stroke-width="3" />
+              <circle cx="265" cy="48" r="46" fill="#4A7C59" stroke="#2B3A55" stroke-width="3" />
+              <circle cx="160" cy="30" r="42" fill="#95C47C" stroke="#2B3A55" stroke-width="3" />
+              <!-- Bayrak ipi -->
+              <path d="M 10,80 Q 160,115 310,80" fill="none" stroke="#2B3A55" stroke-width="2.5"/>
+              <polygon points="50,88 78,94 60,115" fill="#E05A47" stroke="#2B3A55" stroke-width="2"/>
+              <polygon points="145,98 175,98 160,122" fill="#F4C95D" stroke="#2B3A55" stroke-width="2"/>
+              <polygon points="242,94 270,88 260,115" fill="#5B9BD5" stroke="#2B3A55" stroke-width="2"/>
+              <!-- Gelin (Sanem) -->
+              <circle cx="205" cy="145" r="34" fill="#3B261C" stroke="#2B3A55" stroke-width="3"/>
+              <circle cx="200" cy="145" r="24" fill="#F3C5A2" stroke="#2B3A55" stroke-width="2.5"/>
+              <!-- Gelin güneş gözlüğü -->
+              <rect x="182" y="136" width="16" height="11" rx="4" fill="#1E293B"/>
+              <rect x="202" y="136" width="16" height="11" rx="4" fill="#1E293B"/>
+              <line x1="198" y1="141" x2="202" y2="141" stroke="#1E293B" stroke-width="2.5"/>
+              <path d="M 192,155 Q 200,164 208,155" fill="none" stroke="#2B3A55" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Damat (Barış) -->
+              <path d="M 75,245 Q 120,188 175,245 Z" fill="#2B3A55" stroke="#2B3A55" stroke-width="3"/>
+              <circle cx="122" cy="162" r="27" fill="#F7CEB0" stroke="#2B3A55" stroke-width="2.5"/>
+              <path d="M 96,154 Q 118,125 148,150 Q 130,138 96,154 Z" fill="#6D4C3D" stroke="#2B3A55" stroke-width="2.5"/>
+              <!-- Damat güneş gözlüğü -->
+              <rect x="103" y="153" width="17" height="12" rx="4" fill="#1E293B"/>
+              <rect x="124" y="153" width="17" height="12" rx="4" fill="#1E293B"/>
+              <line x1="120" y1="158" x2="124" y2="158" stroke="#1E293B" stroke-width="2.5"/>
+              <path d="M 112,174 Q 122,184 133,174" fill="#FFFFFF" stroke="#2B3A55" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Papyon -->
+              <polygon points="122,198 110,191 110,205" fill="#1E293B"/>
+              <polygon points="122,198 134,191 134,205" fill="#1E293B"/>
+            </svg>
+            <p class="font-display font-bold text-lg mt-2">Sanem &amp; Barış 😎✌️</p>
+          </div>
+
+          <!-- Alt Köşe Tıklama İpucu Rozeti -->
+          <div class="absolute bottom-3 right-3 bg-white/95 text-suitNavy border-2 border-suitNavy rounded-full px-3 py-1 text-xs font-extrabold shadow-md flex items-center gap-1 group-hover:scale-105 transition">
+            <span>😎</span>
+            <span>Bize Tıkla!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarih & Mekan Hızlı Rozetleri -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mt-6">
+        <div class="story-soft px-4 py-2 font-display font-bold text-sm sm:text-base flex items-center gap-2">
+          <span>📅</span>
+          <span>7 Temmuz</span>
+        </div>
+        <div class="story-soft px-4 py-2 font-display font-bold text-sm sm:text-base flex items-center gap-2">
+          <span>🕕</span>
+          <span>18:30 Başlangıç · 19:30 Nikah</span>
+        </div>
+        <div class="story-soft px-4 py-2 font-display font-bold text-sm sm:text-base flex items-center gap-2">
+          <span>🌳</span>
+          <span>Mio Giardino Aden Bahçe</span>
+        </div>
+      </div>
+
+      <!-- AİLELER BÖLÜMÜ -->
+      <div class="mt-7 pt-6 border-t-2 border-dashed border-theme/40">
+        <p class="text-sm sm:text-base text-muted-theme font-bold mb-4">
+          Bu mutlu günümüzde sizleri de aramızda görmekten büyük mutluluk duyarız ✨
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto">
+          <div class="story-soft p-4 text-center">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-garden bg-gardenSoft/90 text-suitNavy px-3 py-0.5 rounded-full mb-1.5 border border-suitNavy/30">
+              Kaya Ailesi
+            </span>
+            <p class="font-display text-lg sm:text-xl font-bold">Nursen &amp; Turgay</p>
+          </div>
+          <div class="story-soft p-4 text-center">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-flagSky bg-flagSky/20 px-3 py-0.5 rounded-full mb-1.5 border border-suitNavy/30">
+              Işın Ailesi
+            </span>
+            <p class="font-display text-lg sm:text-xl font-bold">Mesude &amp; Şadan</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CANLI GERİ SAYIM SAYACI -->
+    <section class="story-card p-5 sm:p-7 text-center">
+      <div class="inline-flex items-center gap-2 bg-bulbYellow/30 border-2 border-theme rounded-full px-4 py-1 text-xs sm:text-sm font-extrabold mb-3">
+        <span>⏳</span>
+        <span id="countdownTargetLabel">7 Temmuz 18:30'a Geri Sayım</span>
+      </div>
+      <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-lg mx-auto mt-2">
+        <div class="story-soft py-3 px-2">
+          <div id="cdDays" class="font-display text-3xl sm:text-4xl font-bold text-garden">00</div>
+          <div class="text-xs font-extrabold text-muted-theme uppercase mt-0.5">Gün</div>
+        </div>
+        <div class="story-soft py-3 px-2">
+          <div id="cdHours" class="font-display text-3xl sm:text-4xl font-bold text-flagSky">00</div>
+          <div class="text-xs font-extrabold text-muted-theme uppercase mt-0.5">Saat</div>
+        </div>
+        <div class="story-soft py-3 px-2">
+          <div id="cdMinutes" class="font-display text-3xl sm:text-4xl font-bold text-flagCoral">00</div>
+          <div class="text-xs font-extrabold text-muted-theme uppercase mt-0.5">Dakika</div>
+        </div>
+        <div class="story-soft py-3 px-2">
+          <div id="cdSeconds" class="font-display text-3xl sm:text-4xl font-bold text-bulbYellow drop-shadow-[0_1px_0_#2B3A55]">00</div>
+          <div class="text-xs font-extrabold text-muted-theme uppercase mt-0.5">Saniye</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DÜĞÜN PROGRAMI & MEKAN KARTI -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- Program -->
+      <div class="story-card p-5 sm:p-6 flex flex-col justify-between">
+        <div>
+          <h2 class="font-display text-2xl font-bold mb-4 flex items-center gap-2">
+            <span>🗓️</span>
+            <span>7 Temmuz Programı</span>
+          </h2>
+          <div class="space-y-4">
+            <div class="story-soft p-3.5 flex items-start gap-3.5">
+              <div class="bg-bulbYellow text-suitNavy font-display font-bold text-base px-3 py-1.5 rounded-xl border-2 border-suitNavy shrink-0">
+                18:30
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg">Bahçede Buluşma &amp; Karşılama</h3>
+                <p class="text-xs sm:text-sm text-muted-theme">
+                  Ağaçların altında sohbet, tatlı serinlik ve gülen yüzlerle düğünümüz başlıyor! 🥂
+                </p>
+              </div>
+            </div>
+
+            <div class="story-soft p-3.5 flex items-start gap-3.5">
+              <div class="bg-flagCoral text-white font-display font-bold text-base px-3 py-1.5 rounded-xl border-2 border-suitNavy shrink-0">
+                19:30
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg">Nikah Seremonisi 💍</h3>
+                <p class="text-xs sm:text-sm text-muted-theme">
+                  Büyük "EVET!" anı, alkışlar, konfetiler ve ilk heyecan! ✨
+                </p>
+              </div>
+            </div>
+
+            <div class="story-soft p-3.5 flex items-start gap-3.5">
+              <div class="bg-garden text-white font-display font-bold text-base px-3 py-1.5 rounded-xl border-2 border-suitNavy shrink-0">
+                20:30
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg">Düğün 💃🕺</h3>
+                <p class="text-xs sm:text-sm text-muted-theme">
+                  Yemek, müzik, dans ve bahçe ışıkları altında sabaha kadar kutlama! 🎉
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mekan & Yol Tarifi -->
+      <div class="story-card p-5 sm:p-6 flex flex-col justify-between">
+        <div>
+          <h2 class="font-display text-2xl font-bold mb-3 flex items-center gap-2">
+            <span>📍</span>
+            <span>Düğün Mekanı</span>
+          </h2>
+          <div class="story-soft p-4 mb-4">
+            <p class="font-display text-xl font-bold text-garden">Mio Giardino — Aden Bahçe</p>
+            <p class="text-sm text-muted-theme mt-1 leading-relaxed">
+              Yemyeşil ağaçların ve sıcacık bahçe ışıklarının altında, açık havada harika bir yaz akşamı bizi bekliyor.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2 text-xs font-bold">
+              <span class="bg-gardenSoft text-suitNavy px-2.5 py-1 rounded-full border border-suitNavy/30">🌿 Açık Hava Bahçe</span>
+              <span class="bg-bulbYellow/40 text-suitNavy px-2.5 py-1 rounded-full border border-suitNavy/30">😎 Gözlük Opsiyonel Ama Havalı</span>
+            </div>
+          </div>
+        </div>
+
+        <a
+          href="https://share.google/BULRomHk91AaczxSg"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-comic w-full bg-garden text-white font-display font-bold text-base py-3 px-4 rounded-2xl flex items-center justify-center gap-2 text-center"
+        >
+          <span>🗺️</span>
+          <span>Haritada Gör / Yol Tarifi Al</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LCV (KATILIM BİLDİRİMİ) BÖLÜMÜ
+         ========================================================= -->
+    <section id="rsvpSection" class="story-card p-5 sm:p-7 relative">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold flex items-center gap-2">
+            <span>💌</span>
+            <span>Katılım Bildirimi (LCV)</span>
+          </h2>
+          <p class="text-sm text-muted-theme mt-0.5">
+            Gelip gelemeyeceğinizi bildirerek masa düzenimize yardımcı olabilirsiniz.
+          </p>
+        </div>
+        <div id="syncStatusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-soft-theme border border-theme/50 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-garden animate-pulse"></span>
+          <span>Bağlanıyor...</span>
+        </div>
+      </div>
+
+      <!-- KİLİT BİLDİRİM BANDI (isLocked === true ise gösterilir) -->
+      <div id="rsvpLockedBanner" class="hidden mb-5 bg-bulbYellow/25 border-2 border-bulbYellow rounded-2xl p-4 flex items-start gap-3">
+        <span class="text-2xl shrink-0">🔒</span>
+        <div>
+          <h3 class="font-display font-bold text-base sm:text-lg">Katılım Değişiklikleri Kilitlendi</h3>
+          <p id="rsvpLockMessageText" class="text-sm mt-0.5 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- DURUM A: KİŞİYE ÖZEL DAVETİYE KODU YOKSA (SADE KOD GİRİŞ KUTUSU) -->
+      <div id="rsvpNoInviteState" class="space-y-4">
+        <div class="story-soft p-5 sm:p-6 text-center">
+          <p class="font-display text-lg sm:text-xl font-bold mb-1.5">Size Özel Davetiye Girişi</p>
+          <p class="text-xs sm:text-sm text-muted-theme mb-4 max-w-md mx-auto">
+            Size özel gönderilen linkten giriş yapabilir veya davet kodunuzu aşağıya girebilirsiniz.
+          </p>
+          <form id="codeLookupForm" onsubmit="handleCodeLookup(event)" class="flex flex-col sm:flex-row gap-2.5 max-w-md mx-auto">
+            <input
+              id="inviteCodeInput"
+              type="text"
+              placeholder="Davet kodunuzu yazın..."
+              class="flex-1 bg-card-theme border-2 border-theme rounded-xl px-4 py-2.5 font-bold uppercase placeholder:normal-case focus:outline-none focus:ring-2 focus:ring-garden min-h-[44px]"
+              required
+            />
+            <button type="submit" class="btn-comic bg-garden text-white font-display font-bold px-5 py-2.5 rounded-xl min-h-[44px]">
+              Davetiyemi Aç ✨
+            </button>
+          </form>
+          <p id="codeLookupError" class="hidden text-flagCoral text-sm font-bold mt-2.5"></p>
+        </div>
+      </div>
+
+      <!-- DURUM B: KİŞİYE ÖZEL DAVETİYE AÇIKSA -->
+      <div id="rsvpActiveInviteState" class="hidden space-y-5">
+        <!-- Davetiye Başlığı & Özet -->
+        <div class="story-soft p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-garden">Davetiye Grubu</span>
+            <h3 id="rsvpGroupTitle" class="font-display text-xl sm:text-2xl font-bold"></h3>
+            <p id="rsvpLastSaved" class="text-xs text-muted-theme font-bold mt-0.5"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="rsvpCodePill" class="bg-card-theme border-2 border-theme rounded-xl px-3 py-1 text-xs font-extrabold"></span>
+            <span id="rsvpGroupStats" class="bg-garden text-white rounded-xl px-3 py-1 text-xs font-extrabold"></span>
+          </div>
+        </div>
+
+        <!-- Kişi Listesi -->
+        <div id="rsvpGuestList" class="space-y-3"></div>
+
+        <!-- Yeni Kişi Ekleme -->
+        <div class="story-soft p-4 space-y-2.5">
+          <label for="newGuestNameInput" class="block text-xs sm:text-sm font-extrabold">
+            ➕ Listeye Kişi Ekle (Eş, çocuk veya misafir)
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="newGuestNameInput"
+              type="text"
+              placeholder="Ad Soyad yazın..."
+              class="flex-1 bg-card-theme border-2 border-theme rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-garden min-h-[44px]"
+              onkeydown="if(event.key==='Enter'){event.preventDefault(); addGuestToActiveInvite();}"
+            />
+            <button
+              id="btnAddGuestToRsvp"
+              type="button"
+              onclick="addGuestToActiveInvite()"
+              class="btn-comic bg-flagSky text-white font-display font-bold px-5 py-2.5 rounded-xl text-sm min-h-[44px]"
+            >
+              + Listeye Ekle
+            </button>
+          </div>
+        </div>
+
+        <!-- Çifte Not -->
+        <div class="story-soft p-4 space-y-2">
+          <label for="rsvpNoteInput" class="block text-xs sm:text-sm font-extrabold">
+            💌 Sanem &amp; Barış'a Notunuz (İsteğe bağlı)
+          </label>
+          <textarea
+            id="rsvpNoteInput"
+            rows="2"
+            placeholder="Dileklerinizi veya özel bir notunuzu yazabilirsiniz..."
+            class="w-full bg-card-theme border-2 border-theme rounded-xl px-4 py-2.5 text-sm font-bold resize-none focus:outline-none focus:ring-2 focus:ring-garden"
+          ></textarea>
+        </div>
+
+        <!-- Kaydet Butonu -->
+        <button
+          id="btnSaveRsvp"
+          type="button"
+          onclick="saveActiveInviteRsvp()"
+          class="btn-comic w-full bg-garden text-white font-display font-bold text-base sm:text-lg py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2"
+        >
+          <span>🎉</span>
+          <span>Katılım Durumunu Kaydet</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ALT BİLGİ (FOOTER) — En altta yalnızca dikkat çekmeyen tekli gizli tetikleyici -->
+    <footer class="text-center pt-4 pb-8 space-y-2">
+      <p class="font-hand text-2xl sm:text-3xl font-bold text-garden">
+        7 Temmuz'da Aden Bahçe'de görüşmek üzere! — Sanem &amp; Barış ✌️
+      </p>
+      <div class="text-xs text-muted-theme font-bold">
+        Kaya &amp; Işın Aileleri
+      </div>
+      <div class="pt-3 flex justify-center">
+        <button
+          type="button"
+          onclick="openAdminGate()"
+          aria-label="Özel Giriş"
+          title="Özel Giriş"
+          class="opacity-20 hover:opacity-70 focus:opacity-70 transition-opacity duration-300 text-xs p-2 rounded-full select-none"
+        >
+          🔒
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       TOAST BİLDİRİM ALANI
+       ========================================================= -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-[80] space-y-2 max-w-xs w-[calc(100vw-2rem)] pointer-events-none"></div>
+
+  <!-- =========================================================
+       ÇİFT PANELİ GÜVENLİ GİRİŞ & İLK KURULUM MODALI (PBKDF2-SHA256)
+       ========================================================= -->
+  <div id="adminAuthModal" class="hidden fixed inset-0 z-[70] bg-suitNavy/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="story-card w-full max-w-md p-6 relative">
+      <button onclick="closeAdminAuthModal()" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-soft-theme border-2 border-theme font-bold flex items-center justify-center hover:bg-flagCoral hover:text-white transition" aria-label="Kapat">✕</button>
+
+      <!-- YÜKLENİYOR DURUMU -->
+      <div id="adminAuthLoading" class="hidden py-8 text-center space-y-2">
+        <div class="text-3xl animate-pulse">🔐</div>
+        <p class="font-display font-bold text-base">Güvenlik durumu kontrol ediliyor...</p>
+      </div>
+
+      <!-- DURUM 1: İLK KURULUM EKRANI (Kayıtlı şifre hash'i yoksa) -->
+      <div id="adminSetupView" class="hidden space-y-4">
+        <div class="text-center">
+          <div class="text-4xl mb-1.5">🛡️</div>
+          <h2 class="font-display text-2xl font-bold">Çift Paneli İlk Kurulumu</h2>
+          <p class="text-xs sm:text-sm text-muted-theme mt-1">
+            Henüz bir şifre tanımlanmamış. Lütfen yalnızca sizin bileceğiniz güçlü bir şifre belirleyin.
+          </p>
+        </div>
+
+        <form onsubmit="submitAdminSetup(event)" class="space-y-3">
+          <div>
+            <label for="setupPasswordInput" class="block text-xs font-extrabold text-muted-theme mb-1">Yeni Güçlü Şifre *</label>
+            <input
+              id="setupPasswordInput"
+              type="password"
+              autocomplete="new-password"
+              placeholder="En az 8 karakter (harf + rakam)"
+              class="w-full bg-soft-theme border-2 border-theme rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-garden"
+              required
+            />
+          </div>
+          <div>
+            <label for="setupPasswordConfirmInput" class="block text-xs font-extrabold text-muted-theme mb-1">Şifreyi Onayla *</label>
+            <input
+              id="setupPasswordConfirmInput"
+              type="password"
+              autocomplete="new-password"
+              placeholder="Şifreyi tekrar girin"
+              class="w-full bg-soft-theme border-2 border-theme rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-garden"
+              required
+            />
+          </div>
+
+          <p class="text-[11px] text-muted-theme font-semibold bg-soft-theme rounded-xl px-3 py-2 border border-theme/20">
+            🔒 Şifreniz düz metin olarak saklanmaz; tarayıcıda PBKDF2-SHA256 (150.000 iterasyon + rastgele salt) ile özetlenerek korunur.
+          </p>
+
+          <p id="adminSetupError" class="hidden text-xs sm:text-sm font-bold text-flagCoral text-center"></p>
+
+          <button id="btnAdminSetupSubmit" type="submit" class="btn-comic w-full bg-garden text-white font-display font-bold py-3 rounded-2xl text-base">
+            Şifreyi Oluştur &amp; Paneli Aç ✨
+          </button>
+        </form>
+      </div>
+
+      <!-- DURUM 2: SONRAKİ GİRİŞLER (Şifre doğrulama + brute-force koruması) -->
+      <div id="adminLoginView" class="hidden space-y-4">
+        <div class="text-center">
+          <div class="text-4xl mb-1.5">🔐</div>
+          <h2 class="font-display text-2xl font-bold">Çift Paneli Girişi</h2>
+          <p class="text-xs sm:text-sm text-muted-theme mt-1">
+            Sanem &amp; Barış yönetim alanına erişmek için belirlediğiniz şifreyi girin.
+          </p>
+        </div>
+
+        <form onsubmit="submitAdminLogin(event)" class="space-y-3">
+          <div>
+            <label for="adminLoginPasswordInput" class="block text-xs font-extrabold text-muted-theme mb-1">Yönetim Şifresi</label>
+            <input
+              id="adminLoginPasswordInput"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Şifrenizi girin..."
+              class="w-full bg-soft-theme border-2 border-theme rounded-xl px-4 py-3 text-base font-bold focus:outline-none focus:ring-2 focus:ring-garden"
+              required
+            />
+          </div>
+
+          <div id="adminLockoutNotice" class="hidden bg-flagCoral/15 border-2 border-flagCoral rounded-xl p-3 text-center text-xs sm:text-sm font-bold text-flagCoral"></div>
+          <p id="adminLoginError" class="hidden text-xs sm:text-sm font-bold text-flagCoral text-center"></p>
+
+          <button id="btnAdminLoginSubmit" type="submit" class="btn-comic w-full bg-suitNavy text-paper font-display font-bold py-3 rounded-2xl text-base">
+            Giriş Yap ✨
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ÇİFT YÖNETİM PANELİ (TAM EKRAN / GENİŞ MODAL)
+       ========================================================= -->
+  <div id="adminDashboardModal" class="hidden fixed inset-0 z-[70] bg-suitNavy/75 backdrop-blur-sm overflow-y-auto p-2 sm:p-5">
+    <div class="story-card max-w-5xl mx-auto my-2 sm:my-4 p-4 sm:p-6 relative">
+      <!-- Panel Başlığı -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-theme/20">
+        <div>
+          <span class="inline-block bg-bulbYellow text-suitNavy text-xs font-extrabold px-3 py-0.5 rounded-full mb-1">
+            Sanem &amp; Barış Yönetim Merkezi
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold">💌 Davetiye &amp; Katılımcı Paneli</h2>
+        </div>
+        <button onclick="closeAdminDashboard()" class="btn-comic bg-soft-theme px-4 py-2 rounded-xl font-bold text-sm">
+          ✕ Paneli Kapat
+        </button>
+      </div>
+
+      <!-- ÖZET İSTATİSTİK KARTLARI -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3 my-5">
+        <div class="story-soft p-3 text-center">
+          <div id="statTotalInvites" class="font-display text-2xl sm:text-3xl font-bold">0</div>
+          <div class="text-xs font-extrabold text-muted-theme">Davetiye</div>
+        </div>
+        <div class="story-soft p-3 text-center">
+          <div id="statTotalGuests" class="font-display text-2xl sm:text-3xl font-bold text-flagSky">0</div>
+          <div class="text-xs font-extrabold text-muted-theme">Toplam Davetli</div>
+        </div>
+        <div class="story-soft p-3 text-center bg-gardenSoft/60">
+          <div id="statComing" class="font-display text-2xl sm:text-3xl font-bold text-garden">0</div>
+          <div class="text-xs font-extrabold text-garden">Geliyor 🎉</div>
+        </div>
+        <div class="story-soft p-3 text-center">
+          <div id="statNotComing" class="font-display text-2xl sm:text-3xl font-bold text-flagCoral">0</div>
+          <div class="text-xs font-extrabold text-flagCoral">Gelemiyor 😢</div>
+        </div>
+        <div class="story-soft p-3 text-center col-span-2 sm:col-span-1">
+          <div id="statPending" class="font-display text-2xl sm:text-3xl font-bold text-amber-500">0</div>
+          <div class="text-xs font-extrabold text-muted-theme">Yanıt Bekliyor</div>
+        </div>
+      </div>
+
+      <!-- HIZLI KİLİT KONTROL ŞERİDİ -->
+      <div id="adminQuickLockBar" class="story-soft p-4 mb-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="adminLockStatusIcon" class="text-3xl">🔓</span>
+          <div>
+            <h3 class="font-display font-bold text-base sm:text-lg flex items-center gap-2">
+              <span>Katılım Değişiklik Kilidi</span>
+              <span id="adminLockBadge" class="text-xs px-2.5 py-0.5 rounded-full font-extrabold bg-garden text-white">Açık</span>
+            </h3>
+            <p class="text-xs text-muted-theme">
+              Kilitlendiğinde davetliler listelerini görür fakat ekleme/çıkarma ve yanıt değişikliği yapamaz.
+            </p>
+          </div>
+        </div>
+        <button id="btnAdminToggleLock" onclick="toggleWeddingLock()" class="btn-comic w-full md:w-auto px-5 py-2.5 rounded-xl font-display font-bold text-sm shrink-0 bg-flagCoral text-white">
+          🔒 Katılımı Kilitle
+        </button>
+      </div>
+
+      <!-- PANEL SEKMELERİ -->
+      <div class="flex flex-wrap gap-2 mb-5 border-b-2 border-theme/20 pb-3">
+        <button id="tabBtnInvites" onclick="switchAdminTab('invites')" class="btn-comic bg-garden text-white px-4 py-2 rounded-xl font-display font-bold text-sm">
+          💌 Davetiyeler &amp; Oluştur
+        </button>
+        <button id="tabBtnGuests" onclick="switchAdminTab('guests')" class="btn-comic bg-soft-theme px-4 py-2 rounded-xl font-display font-bold text-sm">
+          👥 Tüm Katılımcı Listesi
+        </button>
+        <button id="tabBtnSettings" onclick="switchAdminTab('settings')" class="btn-comic bg-soft-theme px-4 py-2 rounded-xl font-display font-bold text-sm">
+          ⚙️ Kilit Mesajı &amp; Şifre
+        </button>
+      </div>
+
+      <!-- SEKME 1: DAVETİYELER & YENİ OLUŞTUR -->
+      <div id="adminTabInvites" class="space-y-6">
+        <!-- Yeni Davetiye Oluşturma Formu -->
+        <div class="story-soft p-4 sm:p-5">
+          <h3 class="font-display text-lg sm:text-xl font-bold mb-3">✨ Yeni Kişiye Özel Davetiye Oluştur</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-extrabold text-muted-theme mb-1">Davetiye Başlığı / Aile veya Kişi Adı *</label>
+              <input id="newInviteTitle" type="text" placeholder="Örn: Arslan Ailesi veya Zeynep &amp; Emre"
+                     class="w-full bg-card-theme border-2 border-theme rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-garden" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-muted-theme mb-1">Özel Kod (Boş bırakılırsa otomatik)</label>
+              <input id="newInviteCustomCode" type="text" placeholder="Örn: ARSLAN"
+                     class="w-full bg-card-theme border-2 border-theme rounded-xl px-3.5 py-2.5 text-sm font-bold uppercase placeholder:normal-case focus:outline-none focus:ring-2 focus:ring-garden" />
+            </div>
+          </div>
+
+          <!-- Başlangıç Kişilerini Ekleme -->
+          <div class="mb-3">
+            <label class="block text-xs font-extrabold text-muted-theme mb-1">Davetiyedeki Kişiler (Tek tek ekleyin) *</label>
+            <div class="flex gap-2">
+              <input id="newInviteGuestDraft" type="text" placeholder="Kişi adı yazıp Enter'a veya Ekle'ye basın..."
+                     class="flex-1 bg-card-theme border-2 border-theme rounded-xl px-3.5 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-garden"
+                     onkeydown="if(event.key==='Enter'){event.preventDefault(); addDraftGuestForNewInvite();}" />
+              <button type="button" onclick="addDraftGuestForNewInvite()" class="btn-comic bg-flagSky text-white font-bold px-4 py-2 rounded-xl text-sm shrink-0">
+                + Ekle
+              </button>
+            </div>
+            <div id="newInviteGuestChips" class="flex flex-wrap gap-2 mt-2.5 min-h-[28px]">
+              <span class="text-xs text-muted-theme italic">Henüz kişi eklenmedi...</span>
+            </div>
+          </div>
+
+          <button type="button" onclick="createNewInvitation()" class="btn-comic bg-garden text-white font-display font-bold px-6 py-2.5 rounded-xl text-sm sm:text-base">
+            💌 Davetiyeyi Oluştur
+          </button>
+        </div>
+
+        <!-- Mevcut Davetiyeler Listesi -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <h3 class="font-display text-lg sm:text-xl font-bold">Oluşturulan Davetiyeler</h3>
+            <input id="adminInviteSearch" type="text" oninput="renderAdminInvites()" placeholder="🔍 Davetiye veya isim ara..."
+                   class="bg-soft-theme border-2 border-theme rounded-xl px-3.5 py-2 text-sm font-bold w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-garden" />
+          </div>
+          <div id="adminInviteList" class="space-y-3">
+            <!-- JS ile doldurulacak -->
+          </div>
+        </div>
+      </div>
+
+      <!-- SEKME 2: TÜM KATILIMCI LİSTESİ -->
+      <div id="adminTabGuests" class="hidden space-y-4">
+        <!-- Arama, Filtre ve Dışa Aktarma -->
+        <div class="flex flex-col lg:flex-row gap-3 justify-between">
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="adminGuestSearch" type="text" oninput="renderAdminAllGuests()" placeholder="🔍 İsim veya grup ara..."
+                   class="bg-soft-theme border-2 border-theme rounded-xl px-3.5 py-2 text-sm font-bold w-full sm:w-56 focus:outline-none focus:ring-2 focus:ring-garden" />
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="setGuestFilter('all')" id="filterAll" class="guest-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 border-theme bg-suitNavy text-paper">Tümü</button>
+              <button onclick="setGuestFilter('coming')" id="filterComing" class="guest-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 border-theme bg-soft-theme">Geliyor 🎉</button>
+              <button onclick="setGuestFilter('not_coming')" id="filterNotComing" class="guest-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 border-theme bg-soft-theme">Gelemiyor 😢</button>
+              <button onclick="setGuestFilter('pending')" id="filterPending" class="guest-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 border-theme bg-soft-theme">Bekliyor ⏳</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="copyGuestListText()" class="btn-comic bg-bulbYellow text-suitNavy px-3.5 py-2 rounded-xl text-xs font-extrabold">
+              📋 Listeyi Kopyala
+            </button>
+            <button onclick="downloadGuestListCSV()" class="btn-comic bg-garden text-white px-3.5 py-2 rounded-xl text-xs font-extrabold">
+              📥 CSV İndir (Excel)
+            </button>
+          </div>
+        </div>
+
+        <!-- Hızlı Kişi Ekleme Çubuğu -->
+        <div class="story-soft p-3.5 flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+          <select id="quickAddInviteSelect" class="bg-card-theme border-2 border-theme rounded-xl px-3 py-2 text-sm font-bold sm:w-52"></select>
+          <input id="quickAddGuestName" type="text" placeholder="Hızlı kişi ekle (Ad Soyad)..."
+                 class="flex-1 bg-card-theme border-2 border-theme rounded-xl px-3 py-2 text-sm font-bold"
+                 onkeydown="if(event.key==='Enter'){event.preventDefault(); adminQuickAddGuest();}" />
+          <select id="quickAddGuestStatus" class="bg-card-theme border-2 border-theme rounded-xl px-3 py-2 text-sm font-bold">
+            <option value="coming">Geliyor 🎉</option>
+            <option value="pending">Bekliyor ⏳</option>
+            <option value="not_coming">Gelemiyor 😢</option>
+          </select>
+          <button onclick="adminQuickAddGuest()" class="btn-comic bg-flagSky text-white px-4 py-2 rounded-xl text-sm font-bold shrink-0">
+            + Ekle
+          </button>
+        </div>
+
+        <!-- Toplu Katılımcı Tablosu / Kartları -->
+        <div id="adminAllGuestsList" class="space-y-2">
+          <!-- JS ile doldurulacak -->
+        </div>
+      </div>
+
+      <!-- SEKME 3: KİLİT MESAJI & ŞİFRE AYARLARI -->
+      <div id="adminTabSettings" class="hidden space-y-5">
+        <div class="story-soft p-4 sm:p-5 space-y-3">
+          <h3 class="font-display text-lg font-bold">🔒 Özel Kilit Mesajı</h3>
+          <p class="text-xs text-muted-theme">Katılım değişiklikleri kilitlendiğinde davetlilerin ekranında görünecek kibar mesaj:</p>
+          <textarea id="adminLockMessageInput" rows="3" class="w-full bg-card-theme border-2 border-theme rounded-xl px-3.5 py-2.5 text-sm font-bold resize-none"></textarea>
+          <button onclick="saveLockMessage()" class="btn-comic bg-garden text-white font-display font-bold px-5 py-2.5 rounded-xl text-sm">
+            Mesajı Kaydet 💾
+          </button>
+        </div>
+
+        <div class="story-soft p-4 sm:p-5 space-y-3">
+          <h3 class="font-display text-lg font-bold">🔑 Çift Paneli Şifresini Değiştir</h3>
+          <p class="text-xs text-muted-theme">
+            Güvenlik için önce mevcut şifrenizi doğrulayın, ardından en az 8 karakterli (en az 1 harf ve 1 rakam içeren) yeni şifrenizi belirleyin.
+          </p>
+          <form onsubmit="saveNewAdminPassword(event)" class="space-y-2.5 max-w-md">
+            <input id="adminCurrentPasswordInput" type="password" autocomplete="current-password" placeholder="Mevcut şifreniz"
+                   class="w-full bg-card-theme border-2 border-theme rounded-xl px-3.5 py-2.5 text-sm font-bold" required />
+            <input id="adminNewPasswordInput" type="password" autocomplete="new-password" placeholder="Yeni güçlü şifre (en az 8 karakter, harf + rakam)"
+                   class="w-full bg-card-theme border-2 border-theme rounded-xl px-3.5 py-2.5 text-sm font-bold" required />
+            <input id="adminNewPasswordConfirmInput" type="password" autocomplete="new-password" placeholder="Yeni şifreyi tekrar girin"
+                   class="w-full bg-card-theme border-2 border-theme rounded-xl px-3.5 py-2.5 text-sm font-bold" required />
+            <p id="adminChangePwError" class="hidden text-xs font-bold text-flagCoral"></p>
+            <button id="btnChangePwSubmit" type="submit" class="btn-comic bg-suitNavy text-paper font-display font-bold px-5 py-2.5 rounded-xl text-sm">
+              Şifreyi Güvenle Güncelle 🔐
+            </button>
+          </form>
+        </div>
+
+        <div class="story-soft p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-display text-base font-bold">🧪 Örnek Davetiyeleri Yükle</h3>
+            <p class="text-xs text-muted-theme">Test etmek için "Örnek: Demir Ailesi" ve "Örnek: Ece &amp; Mert" davetiyelerini oluşturur (yalnızca bu panelden görünür).</p>
+          </div>
+          <button onclick="seedDemoInvitations(true)" class="btn-comic bg-bulbYellow text-suitNavy font-bold px-4 py-2 rounded-xl text-sm">
+            Örnekleri Ekle ✨
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       UYGULAMA MANTIĞI + FIREBASE FIRESTORE (ES MODULE)
+       ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
+      onSnapshot, collection
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* ---------------------------------------------------------
+       UYGULAMA DURUMU (STATE) — Düz metin şifre KESİNLİKLE yok!
+       --------------------------------------------------------- */
+    const DEFAULT_LOCK_MSG = "Masa düzenimiz tamamlandığı için katılım listesi kilitlenmiştir. Değişiklik için bizimle iletişime geçebilirsiniz 💛";
+    const PBKDF2_ITERATIONS = 150000;
+    const PBKDF2_ALG = 'PBKDF2-SHA256';
+    const MAX_FAILED_ATTEMPTS = 5;
+    const LOCKOUT_DURATION_MS = 60000;
+
+    const FUNNY_SPEECHES = [
+      "Gözlükler takıldı, piste iniyoruz! 😎",
+      "7 Temmuz'da Aden Bahçe'de buluşuyoruz! 🌿",
+      "Halay başı şimdiden belli! 💃🕺",
+      "Nikah 19:30'da, geç kalana alkış cezası! 💍",
+      "Çok eğleneceğiz, gözlükleri unutmayın! ✌️",
+      "Kaya & Işın aileleri gururla sunar! 🎉"
+    ];
+
+    const state = {
+      firebaseReady: false,
+      memoryMode: false, // Firebase yapılandırması ortamda yoksa çökmeden bellek içi çalışır
+      user: null,
+      appId: typeof __app_id !== 'undefined' ? __app_id : 'sanem-baris-wedding',
+      settings: {
+        isLocked: false,
+        lockMessage: DEFAULT_LOCK_MSG,
+        seeded: false,
+      },
+      // Yalnızca { hash, salt, iterations, alg, createdAt } tutar (asla düz metin şifre yok)
+      authMeta: null,
+      authLoaded: false,
+      failedAttempts: 0,
+      lockoutUntil: 0,
+      invitations: [], // Tüm davetiye dokümanları
+      activeCode: null, // URL'den veya kullanıcının açtığı aktif davetiye kodu
+      localDraftGuests: [], // Aktif davetiyede kullanıcının düzenlediği taslak liste
+      localDraftNote: '',
+      hasUnsavedChanges: false,
+      isPreviewFromAdmin: false,
+      adminUnlocked: false,
+      adminTab: 'invites',
+      guestFilter: 'all',
+      newInviteDraftGuests: [],
+      editingInviteCode: null,
+      confirmDeleteCode: null,
+      isNightMode: false,
+      soundEnabled: true,
+      brushModeActive: false,
+      weirdEffectIndex: 0,
+    };
+
+    let db = null;
+    let auth = null;
+    let audioCtx = null;
+    let speechTimeout = null;
+    let brushTimeout = null;
+    let lockoutInterval = null;
+
+    /* ---------------------------------------------------------
+       WEB CRYPTO API: PBKDF2-SHA256 (150.000 İTERASYON) & SABİT-ZAMANLI KARŞILAŞTIRMA
+       --------------------------------------------------------- */
+    function bytesToHex(uint8Array) {
+      return Array.from(uint8Array)
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
+
+    function hexToBytes(hex) {
+      const clean = String(hex || '').trim();
+      const bytes = new Uint8Array(clean.length / 2);
+      for (let i = 0; i < bytes.length; i++) {
+        bytes[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+      }
+      return bytes;
+    }
+
+    function generateRandomSaltHex(byteLen = 16) {
+      const arr = new Uint8Array(byteLen);
+      window.crypto.getRandomValues(arr);
+      return bytesToHex(arr);
+    }
+
+    async function derivePasswordHashHex(password, saltHex, iterations = PBKDF2_ITERATIONS) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('Güvenli şifreleme için HTTPS veya localhost bağlantısı gereklidir.');
+      }
+      const enc = new TextEncoder();
+      const keyMaterial = await window.crypto.subtle.importKey(
+        'raw',
+        enc.encode(password),
+        { name: 'PBKDF2' },
+        false,
+        ['deriveBits']
+      );
+      const derivedBits = await window.crypto.subtle.deriveBits(
+        {
+          name: 'PBKDF2',
+          salt: hexToBytes(saltHex),
+          iterations: Number(iterations) || PBKDF2_ITERATIONS,
+          hash: 'SHA-256',
+        },
+        keyMaterial,
+        256
+      );
+      return bytesToHex(new Uint8Array(derivedBits));
+    }
+
+    // Zamanlama saldırılarına (timing attack) karşı sabit-zamanlı karşılaştırma
+    function constantTimeEqualHex(a, b) {
+      if (typeof a !== 'string' || typeof b !== 'string') return false;
+      const lenA = a.length;
+      const lenB = b.length;
+      const maxLen = Math.max(lenA, lenB);
+      let diff = lenA ^ lenB;
+      for (let i = 0; i < maxLen; i++) {
+        const ca = i < lenA ? a.charCodeAt(i) : 0;
+        const cb = i < lenB ? b.charCodeAt(i) : 0;
+        diff |= ca ^ cb;
+      }
+      return diff === 0;
+    }
+
+    function validatePasswordStrength(pw) {
+      if (typeof pw !== 'string' || pw.length < 8) {
+        return 'Şifre en az 8 karakter uzunluğunda olmalıdır.';
+      }
+      const hasLetter = /[A-Za-zÇĞİÖŞÜçğıöşü]/.test(pw);
+      const hasDigit = /[0-9]/.test(pw);
+      if (!hasLetter || !hasDigit) {
+        return 'Şifre en az 1 harf ve en az 1 rakam içermelidir.';
+      }
+      return null;
+    }
+
+    function makeGuestId() {
+      return 'g_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function formatShortTime(ts) {
+      if (!ts) return '';
+      try {
+        const d = new Date(ts);
+        return d.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short' }) + ' ' +
+               d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+      } catch (e) { return ''; }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeCode(raw) {
+      const trMap = { 'ç': 'C', 'ğ': 'G', 'ı': 'I', 'İ': 'I', 'ö': 'O', 'ş': 'S', 'ü': 'U', 'Ç': 'C', 'Ğ': 'G', 'Ö': 'O', 'Ş': 'S', 'Ü': 'U' };
+      return String(raw || '')
+        .trim()
+        .replace(/[çğıİöşüÇĞÖŞÜ]/g, ch => trMap[ch] || ch)
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g, '')
+        .slice(0, 16);
+    }
+
+    function generateUniqueCode(title, customCode) {
+      let base = normalizeCode(customCode) || normalizeCode(title).slice(0, 8) || 'DAVET';
+      let candidate = base;
+      let counter = 2;
+      while (state.invitations.some(i => i.code.toUpperCase() === candidate.toUpperCase())) {
+        candidate = `${base}${counter}`;
+        counter++;
+      }
+      return candidate;
+    }
+
+    function getInviteShareUrl(code) {
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set('davet', code);
+        return u.toString();
+      } catch (e) {
+        return `?davet=${encodeURIComponent(code)}`;
+      }
+    }
+
+    function readCodeFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const val = params.get('davet');
+        return val ? normalizeCode(val) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function updateUrlCodeParam(code) {
+      try {
+        const u = new URL(window.location.href);
+        if (code) u.searchParams.set('davet', code);
+        else u.searchParams.delete('davet');
+        window.history.replaceState({}, '', u.toString());
+      } catch (e) {}
+    }
+
+    function copyTextToClipboard(text, successMsg = 'Kopyalandı! 📋') {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        playSound('pop');
+        showToast(successMsg, 'success');
+      } catch (e) {
+        showToast('Kopyalama sırasında bir sorun oluştu.', 'error');
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const colors = {
+        success: 'bg-garden text-white border-suitNavy',
+        error: 'bg-flagCoral text-white border-suitNavy',
+        warn: 'bg-bulbYellow text-suitNavy border-suitNavy',
+        info: 'bg-suitNavy text-paper border-bulbYellow',
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto border-2 rounded-2xl px-4 py-3 shadow-xl text-xs sm:text-sm font-extrabold transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateX(20px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3400);
+    }
+
+    function playSound(kind = 'pop') {
+      if (!state.soundEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (kind === 'chime') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.37);
+        } else if (kind === 'boing') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(480, now + 0.14);
+          osc.frequency.exponentialRampToValueAtTime(180, now + 0.28);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        } else if (kind === 'bulb') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.exponentialRampToValueAtTime(1320, now + 0.1);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.start(now);
+          osc.stop(now + 0.18);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.13);
+        }
+      } catch (e) {}
+    }
+
+    /* ---------------------------------------------------------
+       DEKORATİF BAHÇE AMPULLERİ & ARKA PLAN PARÇACIKLARI
+       --------------------------------------------------------- */
+    function initStringLights() {
+      const svg = document.getElementById('stringLightsSvg');
+      const bulbPositions = [
+        [75, 22], [150, 31], [225, 32], [300, 26], [375, 16],
+        [465, 24], [555, 31], [645, 30], [735, 22],
+        [835, 23], [925, 30], [1020, 28], [1120, 18]
+      ];
+      bulbPositions.forEach(([x, y], idx) => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'garden-bulb');
+        g.style.animationDelay = `${(idx * 0.27).toFixed(2)}s`;
+
+        const socket = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        socket.setAttribute('x', x - 4);
+        socket.setAttribute('y', y);
+        socket.setAttribute('width', '8');
+        socket.setAttribute('height', '7');
+        socket.setAttribute('rx', '2');
+        socket.setAttribute('fill', '#2B3A55');
+
+        const glass = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        glass.setAttribute('cx', x);
+        glass.setAttribute('cy', y + 14);
+        glass.setAttribute('r', '9');
+        glass.setAttribute('fill', '#F4C95D');
+        glass.setAttribute('stroke', '#2B3A55');
+        glass.setAttribute('stroke-width', '2');
+        glass.setAttribute('class', 'bulb-glass');
+
+        const shine = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        shine.setAttribute('cx', x - 3);
+        shine.setAttribute('cy', y + 11);
+        shine.setAttribute('r', '2.4');
+        shine.setAttribute('fill', '#FFFDF0');
+
+        g.appendChild(socket);
+        g.appendChild(glass);
+        g.appendChild(shine);
+
+        g.addEventListener('click', (ev) => {
+          playSound('bulb');
+          g.classList.add('bulb-pop');
+          setTimeout(() => g.classList.remove('bulb-pop'), 260);
+          spawnMiniSparkles(ev.clientX, ev.clientY, ['✨', '💛', '⭐', '💡'], 7);
+        });
+        svg.appendChild(g);
+      });
+    }
+
+    function renderAmbientParticles() {
+      const layer = document.getElementById('ambientLayer');
+      layer.innerHTML = '';
+
+      if (state.isNightMode) {
+        // Altın ateşböcekleri (Fireflies)
+        for (let i = 0; i < 24; i++) {
+          const ff = document.createElement('div');
+          ff.className = 'firefly';
+          ff.style.left = `${Math.random() * 96}%`;
+          ff.style.top = `${10 + Math.random() * 85}%`;
+          ff.style.animationDuration = `${4.5 + Math.random() * 5}s`;
+          ff.style.animationDelay = `${Math.random() * 4}s`;
+          layer.appendChild(ff);
+        }
+      } else {
+        // Güneşli bahçe yaprakları & minik ışık parçacıkları
+        const icons = ['🍃', '🌿', '🌼', '✨'];
+        for (let i = 0; i < 12; i++) {
+          const leaf = document.createElement('div');
+          leaf.className = 'ambient-leaf';
+          leaf.textContent = icons[i % icons.length];
+          leaf.style.left = `${Math.random() * 96}%`;
+          leaf.style.fontSize = `${14 + Math.random() * 12}px`;
+          leaf.style.animationDuration = `${11 + Math.random() * 10}s`;
+          leaf.style.animationDelay = `${Math.random() * 10}s`;
+          layer.appendChild(leaf);
+        }
+      }
+    }
+
+    /* ---------------------------------------------------------
+       EĞLENCELİ & GARİP EFEKTLER
+       --------------------------------------------------------- */
+    function spawnMiniSparkles(x, y, emojis, count = 8) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'burst-particle';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.fontSize = `${14 + Math.random() * 14}px`;
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 35 + Math.random() * 75;
+        el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        el.style.setProperty('--rot', `${(Math.random() - 0.5) * 320}deg`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1400);
+      }
+    }
+
+    function launchRain(items, count = 26) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'rain-item';
+        el.textContent = items[Math.floor(Math.random() * items.length)];
+        el.style.left = `${2 + Math.random() * 94}vw`;
+        el.style.fontSize = `${20 + Math.random() * 20}px`;
+        el.style.animationDuration = `${2.2 + Math.random() * 2.4}s`;
+        el.style.animationDelay = `${Math.random() * 0.9}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 5200);
+      }
+    }
+
+    function launchChampagneBurst() {
+      playSound('pop');
+      setTimeout(() => playSound('chime'), 160);
+      const emojis = ['🍾', '🥂', '🎉', '🎊', '💛', '💚', '✨', '😎', '✌️'];
+      const origins = [
+        [window.innerWidth * 0.15, window.innerHeight * 0.85],
+        [window.innerWidth * 0.85, window.innerHeight * 0.85],
+        [window.innerWidth * 0.5, window.innerHeight * 0.65],
+      ];
+      origins.forEach(([ox, oy], idx) => {
+        setTimeout(() => {
+          for (let i = 0; i < 16; i++) {
+            const p = document.createElement('div');
+            p.className = 'burst-particle';
+            p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            p.style.left = `${ox}px`;
+            p.style.top = `${oy}px`;
+            p.style.fontSize = `${18 + Math.random() * 18}px`;
+            const tx = (Math.random() - 0.5) * 340;
+            const ty = -120 - Math.random() * 340;
+            p.style.setProperty('--tx', `${tx}px`);
+            p.style.setProperty('--ty', `${ty}px`);
+            p.style.setProperty('--rot', `${(Math.random() - 0.5) * 540}deg`);
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 1450);
+          }
+        }, idx * 140);
+      });
+    }
+
+    function showHeroSpeech(customText) {
+      const bubble = document.getElementById('heroSpeechBubble');
+      const textEl = document.getElementById('heroSpeechText');
+      const card = document.getElementById('heroImageCard');
+      textEl.textContent = customText || FUNNY_SPEECHES[Math.floor(Math.random() * FUNNY_SPEECHES.length)];
+      bubble.classList.add('hidden');
+      void bubble.offsetWidth;
+      bubble.classList.remove('hidden');
+
+      card.classList.remove('hero-pop');
+      void card.offsetWidth;
+      card.classList.add('hero-pop');
+
+      clearTimeout(speechTimeout);
+      speechTimeout = setTimeout(() => {
+        bubble.classList.add('hidden');
+      }, 3600);
+    }
+
+    window.onHeroCoupleClick = function () {
+      playSound('chime');
+      showHeroSpeech();
+      launchRain(['🕶️', '😎', '✌️', '💛', '💚', '🎉'], 20);
+    };
+
+    window.triggerCoolMode = function () {
+      playSound('chime');
+      showHeroSpeech();
+      launchRain(['🕶️', '😎', '✌️', '❤️', '💛', '🎉', '✨'], 34);
+      showToast('😎✌️ Havalı Mod devrede! Gözlükler fora!', 'warn');
+    };
+
+    window.toggleGardenMode = function () {
+      state.isNightMode = !state.isNightMode;
+      document.body.classList.toggle('night-mode', state.isNightMode);
+      document.getElementById('themeIcon').textContent = state.isNightMode ? '✨' : '☀️';
+      document.getElementById('themeLabel').textContent = state.isNightMode ? 'Gündüz Modu' : 'Gece Modu';
+      renderAmbientParticles();
+      playSound('pop');
+      showToast(
+        state.isNightMode
+          ? '✨ Ateşböcekli Gece Bahçesi Modu açıldı!'
+          : '☀️ Güneşli Bahçe Moduna dönüldü!',
+        'info'
+      );
+    };
+
+    window.toggleSound = function () {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
+      if (state.soundEnabled) playSound('pop');
+      showToast(state.soundEnabled ? '🔊 Ses efektleri açık' : '🔇 Ses efektleri kapalı', 'info');
+    };
+
+    // Sihirli Bahçe Fırçası takibi
+    let lastBrushTime = 0;
+    function handleBrushMove(x, y) {
+      if (!state.brushModeActive) return;
+      const now = Date.now();
+      if (now - lastBrushTime < 55) return;
+      lastBrushTime = now;
+      const trailIcons = ['🌸', '✨', '💛', '🌿', '🕶️', '✌️', '🌼'];
+      const sp = document.createElement('div');
+      sp.className = 'brush-sparkle';
+      sp.textContent = trailIcons[Math.floor(Math.random() * trailIcons.length)];
+      sp.style.left = `${x}px`;
+      sp.style.top = `${y}px`;
+      document.body.appendChild(sp);
+      setTimeout(() => sp.remove(), 980);
+    }
+
+    window.addEventListener('mousemove', (e) => handleBrushMove(e.clientX, e.clientY));
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches[0]) handleBrushMove(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    window.stopBrushMode = function () {
+      state.brushModeActive = false;
+      clearTimeout(brushTimeout);
+      document.getElementById('brushModeBanner').classList.add('hidden');
+    };
+
+    window.triggerWeirdEffect = function () {
+      const effects = [
+        // 1: Jöle Parti Dansı
+        () => {
+          playSound('boing');
+          document.body.classList.add('jelly-party');
+          showToast('🍮 Jöle Parti Dansı! Kartlar halaya kalktı!', 'warn');
+          setTimeout(() => document.body.classList.remove('jelly-party'), 2800);
+        },
+        // 2: Sihirli Bahçe Fırçası
+        () => {
+          playSound('chime');
+          state.brushModeActive = true;
+          document.getElementById('brushModeBanner').classList.remove('hidden');
+          showToast('🌸 Sihirli Bahçe Fırçası açık! Parmağını/fareyi gezdir!', 'success');
+          clearTimeout(brushTimeout);
+          brushTimeout = setTimeout(() => window.stopBrushMode(), 12000);
+        },
+        // 3: Dev Şampanya & Konfeti Patlaması
+        () => {
+          launchChampagneBurst();
+          showToast('🍾 Şampanya & Konfeti Patlaması! Şerefe!', 'success');
+        },
+        // 4: Konuşma Balonu Sürprizi + Zıplama
+        () => {
+          playSound('pop');
+          const funny = [
+            "Gelmeyen çok pişman olur! ✌️",
+            "Börekler sıcak, halay hazır! 💃",
+            "Güneş gözlüksüz giriş yasak değil ama çok havalı! 😎",
+            "Sanem & Barış'tan gizli mesaj: Sizi çok seviyoruz! 💛"
+          ];
+          showHeroSpeech(funny[Math.floor(Math.random() * funny.length)]);
+          document.getElementById('heroImageCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        },
+        // 5: Disko Bahçe Işıkları
+        () => {
+          playSound('chime');
+          const wrap = document.getElementById('stringLightsWrap');
+          wrap.classList.add('disco-active');
+          launchRain(['🪩', '✨', '🎶', '💃', '🕺'], 22);
+          showToast('🪩 5 Saniyelik Disko Bahçe! Işıklara bak!', 'info');
+          setTimeout(() => wrap.classList.remove('disco-active'), 5000);
+        }
+      ];
+
+      const fn = effects[state.weirdEffectIndex % effects.length];
+      state.weirdEffectIndex++;
+      fn();
+    };
+
+    window.handleHeroImageFallback = function () {
+      const img = document.getElementById('coupleHeroImg');
+      const fb = document.getElementById('coupleHeroFallback');
+      if (img) img.classList.add('hidden');
+      if (fb) fb.classList.remove('hidden');
+    };
+
+    /* ---------------------------------------------------------
+       CANLI GERİ SAYIM SAYACI (BİR SONRAKİ 7 TEMMUZ 18:30)
+       --------------------------------------------------------- */
+    function getNextJuly7Target() {
+      const now = new Date();
+      let year = now.getFullYear();
+      let target = new Date(year, 6, 7, 18, 30, 0); // Ay 0-indeksli: 6 = Temmuz
+      if (target.getTime() <= now.getTime()) {
+        target = new Date(year + 1, 6, 7, 18, 30, 0);
+      }
+      return target;
+    }
+
+    function startCountdown() {
+      function tick() {
+        const target = getNextJuly7Target();
+        const diff = Math.max(0, target.getTime() - Date.now());
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('countdownTargetLabel').textContent = `7 Temmuz ${target.getFullYear()} · 18:30'a Geri Sayım`;
+        document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cdMinutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('cdSeconds').textContent = String(seconds).padStart(2, '0');
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    /* ---------------------------------------------------------
+       VERİ KATMANI (FIREBASE FIRESTORE + GÜVENLİ BELLEK YEDEĞİ)
+       --------------------------------------------------------- */
+    function settingsDocRef() {
+      return doc(db, 'artifacts', state.appId, 'public', 'data', 'settings', 'wedding_config');
+    }
+
+    // Şifre hash + salt bilgisi yalnızca wedding_meta/auth belgesinde saklanır
+    function authMetaDocRef() {
+      return doc(db, 'artifacts', state.appId, 'public', 'data', 'wedding_meta', 'auth');
+    }
+
+    function invitationsColRef() {
+      return collection(db, 'artifacts', state.appId, 'public', 'data', 'invitations');
+    }
+
+    function invitationDocRef(code) {
+      return doc(db, 'artifacts', state.appId, 'public', 'data', 'invitations', code);
+    }
+
+    function updateSyncBadge(text, ok = true) {
+      const badge = document.getElementById('syncStatusBadge');
+      if (!badge) return;
+      badge.innerHTML = `<span class="w-2 h-2 rounded-full ${ok ? 'bg-garden' : 'bg-amber-500'}"></span><span>${escapeHtml(text)}</span>`;
+    }
+
+    async function saveSettingsToStore(patch) {
+      state.settings = { ...state.settings, ...patch, updatedAt: Date.now() };
+      if (state.memoryMode) {
+        renderAllViews();
+        return;
+      }
+      if (!state.user) return;
+      await setDoc(settingsDocRef(), state.settings, { merge: true });
+    }
+
+    async function saveAuthMetaToStore(metaObj) {
+      const payload = {
+        hash: metaObj.hash,
+        salt: metaObj.salt,
+        iterations: PBKDF2_ITERATIONS,
+        alg: PBKDF2_ALG,
+        createdAt: Date.now(),
+      };
+      state.authMeta = payload;
+      state.authLoaded = true;
+      if (state.memoryMode) {
+        return;
+      }
+      if (!state.user) return;
+      await setDoc(authMetaDocRef(), payload);
+    }
+
+    async function saveInvitationToStore(inviteObj) {
+      const payload = { ...inviteObj, updatedAt: Date.now() };
+      if (state.memoryMode) {
+        const idx = state.invitations.findIndex(i => i.code === payload.code);
+        if (idx >= 0) state.invitations[idx] = payload;
+        else state.invitations.unshift(payload);
+        renderAllViews();
+        return;
+      }
+      if (!state.user) return;
+      await setDoc(invitationDocRef(payload.code), payload, { merge: true });
+    }
+
+    async function deleteInvitationFromStore(code) {
+      if (state.memoryMode) {
+        state.invitations = state.invitations.filter(i => i.code !== code);
+        renderAllViews();
+        return;
+      }
+      if (!state.user) return;
+      await deleteDoc(invitationDocRef(code));
+    }
+
+    async function seedDemoInvitations(force = false) {
+      const demos = [
+        {
+          code: 'DEMIR',
+          title: 'Örnek: Demir Ailesi',
+          guests: [
+            { id: 'demo_1', name: 'Ali Demir', status: 'coming', addedByGuest: false },
+            { id: 'demo_2', name: 'Zeynep Demir', status: 'coming', addedByGuest: false },
+            { id: 'demo_3', name: 'Can Demir', status: 'pending', addedByGuest: false },
+          ],
+          note: 'Çok mutluyuz, 7 Temmuzda bahçede görüşürüz! 💛',
+          createdAt: Date.now() - 2000,
+          updatedAt: Date.now() - 2000,
+        },
+        {
+          code: 'ECEMERT',
+          title: 'Örnek: Ece & Mert',
+          guests: [
+            { id: 'demo_4', name: 'Ece Yıldız', status: 'coming', addedByGuest: false },
+            { id: 'demo_5', name: 'Mert Kaya', status: 'pending', addedByGuest: false },
+          ],
+          note: '',
+          createdAt: Date.now() - 1000,
+          updatedAt: Date.now() - 1000,
+        }
+      ];
+
+      for (const inv of demos) {
+        const exists = state.invitations.some(x => x.code === inv.code);
+        if (!exists || force) {
+          await saveInvitationToStore(inv);
+        }
+      }
+      await saveSettingsToStore({ seeded: true });
+      if (force) {
+        showToast('✨ Örnek davetiyeler yüklendi!', 'success');
+        playSound('chime');
+      }
+    }
+    window.seedDemoInvitations = seedDemoInvitations;
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          throw new Error('Firebase config bulunamadı');
+        }
+        const firebaseConfig = typeof __firebase_config === 'string'
+          ? JSON.parse(__firebase_config)
+          : __firebase_config;
+
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // KURAL 3: Önce kimlik doğrulama!
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        state.user = auth.currentUser;
+        if (!state.user) throw new Error('Kullanıcı oturumu açılamadı');
+
+        state.firebaseReady = true;
+        updateSyncBadge('Canlı Bağlantı ✓', true);
+
+        // İlk kurulumda ayarlar yoksa oluştur & örnek davetiyeleri yükle (şifre oluşturma yok!)
+        const cfgSnap = await getDoc(settingsDocRef());
+        if (!cfgSnap.exists()) {
+          await setDoc(settingsDocRef(), {
+            isLocked: false,
+            lockMessage: DEFAULT_LOCK_MSG,
+            seeded: true,
+            updatedAt: Date.now(),
+          });
+          await seedDemoInvitations(false);
+        }
+
+        // Ayarlar gerçek zamanlı dinleyici (hata callback'i ile)
+        onSnapshot(
+          settingsDocRef(),
+          (snap) => {
+            if (snap.exists()) {
+              const data = snap.data();
+              state.settings = {
+                isLocked: Boolean(data.isLocked),
+                lockMessage: data.lockMessage || DEFAULT_LOCK_MSG,
+                seeded: Boolean(data.seeded),
+              };
+              renderAllViews();
+            }
+          },
+          (err) => {
+            console.error('Ayarlar dinleme hatası:', err);
+            updateSyncBadge('Bağlantı Sorunu', false);
+          }
+        );
+
+        // Güvenlik özeti (wedding_meta/auth) gerçek zamanlı dinleyici
+        onSnapshot(
+          authMetaDocRef(),
+          (snap) => {
+            state.authLoaded = true;
+            if (snap.exists()) {
+              const d = snap.data();
+              if (d && d.hash && d.salt) {
+                state.authMeta = {
+                  hash: d.hash,
+                  salt: d.salt,
+                  iterations: d.iterations || PBKDF2_ITERATIONS,
+                  alg: d.alg || PBKDF2_ALG,
+                  createdAt: d.createdAt || 0,
+                };
+              } else {
+                state.authMeta = null;
+              }
+            } else {
+              state.authMeta = null;
+            }
+          },
+          (err) => {
+            console.error('Auth meta dinleme hatası:', err);
+            state.authLoaded = true;
+          }
+        );
+
+        // Davetiyeler gerçek zamanlı dinleyici (KURAL 2: basit collection sorgusu, sıralama JS'de)
+        onSnapshot(
+          invitationsColRef(),
+          (snap) => {
+            const list = [];
+            snap.forEach((docSnap) => {
+              const d = docSnap.data();
+              list.push({
+                code: d.code || docSnap.id,
+                title: d.title || 'İsimsiz Davetiye',
+                guests: Array.isArray(d.guests) ? d.guests : [],
+                note: d.note || '',
+                createdAt: d.createdAt || 0,
+                updatedAt: d.updatedAt || 0,
+              });
+            });
+            list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            state.invitations = list;
+            syncLocalDraftWithActiveInvite();
+            renderAllViews();
+          },
+          (err) => {
+            console.error('Davetiyeler dinleme hatası:', err);
+            updateSyncBadge('Senkronizasyon Hatası', false);
+          }
+        );
+      } catch (err) {
+        console.warn('Bellek içi önizleme moduna geçildi:', err.message);
+        state.memoryMode = true;
+        state.authLoaded = true;
+        updateSyncBadge('Önizleme Modu', true);
+        await seedDemoInvitations(false);
+        syncLocalDraftWithActiveInvite();
+        renderAllViews();
+      }
+    }
+
+    /* ---------------------------------------------------------
+       AKTİF DAVETİYE & LCV (RSVP) GÖRÜNÜMÜ
+       --------------------------------------------------------- */
+    function getActiveInviteObject() {
+      if (!state.activeCode) return null;
+      return state.invitations.find(inv => inv.code.toUpperCase() === state.activeCode.toUpperCase()) || null;
+    }
+
+    function syncLocalDraftWithActiveInvite(forceReset = false) {
+      const inv = getActiveInviteObject();
+      if (!inv) return;
+      if (forceReset || !state.hasUnsavedChanges) {
+        state.localDraftGuests = inv.guests.map(g => ({ ...g }));
+        state.localDraftNote = inv.note || '';
+        state.hasUnsavedChanges = false;
+      }
+    }
+
+    window.openInviteByCode = function (code, fromAdminPreview = false) {
+      const clean = normalizeCode(code);
+      const found = state.invitations.find(i => i.code.toUpperCase() === clean);
+      if (!found) {
+        showToast(`"${clean}" kodlu davetiye bulunamadı.`, 'error');
+        return false;
+      }
+      state.activeCode = found.code;
+      state.hasUnsavedChanges = false;
+      state.isPreviewFromAdmin = fromAdminPreview;
+      syncLocalDraftWithActiveInvite(true);
+      updateUrlCodeParam(found.code);
+      renderAllViews();
+
+      if (fromAdminPreview) {
+        document.getElementById('adminDashboardModal').classList.add('hidden');
+        document.getElementById('previewModeBar').classList.remove('hidden');
+        document.getElementById('previewInviteName').textContent = found.title;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        document.getElementById('rsvpSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      playSound('pop');
+      return true;
+    };
+
+    window.clearActiveInvite = function () {
+      state.activeCode = null;
+      state.hasUnsavedChanges = false;
+      state.isPreviewFromAdmin = false;
+      document.getElementById('previewModeBar').classList.add('hidden');
+      updateUrlCodeParam(null);
+      renderAllViews();
+    };
+
+    window.returnToAdminFromPreview = function () {
+      state.isPreviewFromAdmin = false;
+      document.getElementById('previewModeBar').classList.add('hidden');
+      document.getElementById('adminDashboardModal').classList.remove('hidden');
+      renderAdminDashboard();
+    };
+
+    window.handleCodeLookup = function (ev) {
+      ev.preventDefault();
+      const input = document.getElementById('inviteCodeInput');
+      const errEl = document.getElementById('codeLookupError');
+      const clean = normalizeCode(input.value);
+      if (!clean) return;
+      const ok = window.openInviteByCode(clean, false);
+      if (!ok) {
+        errEl.textContent = `"${clean}" kodlu bir davetiye bulunamadı. Lütfen size gönderilen kodu kontrol edin.`;
+        errEl.classList.remove('hidden');
+      } else {
+        errEl.classList.add('hidden');
+        input.value = '';
+      }
+    };
+
+    function renderGuestRsvpView() {
+      const locked = state.settings.isLocked;
+      const lockedBanner = document.getElementById('rsvpLockedBanner');
+      const lockMsgEl = document.getElementById('rsvpLockMessageText');
+      lockedBanner.classList.toggle('hidden', !locked);
+      lockMsgEl.textContent = state.settings.lockMessage || DEFAULT_LOCK_MSG;
+
+      const welcomeBanner = document.getElementById('personalWelcomeBanner');
+      const noInviteBox = document.getElementById('rsvpNoInviteState');
+      const activeBox = document.getElementById('rsvpActiveInviteState');
+
+      const activeInv = getActiveInviteObject();
+      if (!activeInv) {
+        welcomeBanner.classList.add('hidden');
+        noInviteBox.classList.remove('hidden');
+        activeBox.classList.add('hidden');
+        return;
+      }
+
+      welcomeBanner.classList.remove('hidden');
+      document.getElementById('welcomeGuestGroupName').textContent = activeInv.title;
+      noInviteBox.classList.add('hidden');
+      activeBox.classList.remove('hidden');
+
+      document.getElementById('rsvpGroupTitle').textContent = activeInv.title;
+      document.getElementById('rsvpCodePill').textContent = `Kod: ${activeInv.code}`;
+      document.getElementById('rsvpLastSaved').textContent = activeInv.updatedAt
+        ? `Son kayıt: ${formatShortTime(activeInv.updatedAt)}`
+        : '';
+
+      const comingCount = state.localDraftGuests.filter(g => g.status === 'coming').length;
+      document.getElementById('rsvpGroupStats').textContent = `${comingCount} / ${state.localDraftGuests.length} kişi geliyor`;
+
+      const listEl = document.getElementById('rsvpGuestList');
+      if (state.localDraftGuests.length === 0) {
+        listEl.innerHTML = `
+          <div class="story-soft p-5 text-center text-sm text-muted-theme font-bold">
+            Bu davetiyede şu an kimse yok. Aşağıdan isim ekleyebilirsiniz!
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = state.localDraftGuests.map((guest, idx) => {
+          const isComing = guest.status === 'coming';
+          const isNotComing = guest.status === 'not_coming';
+          return `
+            <div class="story-soft p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-full bg-card-theme border-2 border-theme flex items-center justify-center font-display font-bold text-sm shrink-0">
+                  ${idx + 1}
+                </span>
+                <div class="min-w-0">
+                  <div class="font-display font-bold text-base sm:text-lg truncate">${escapeHtml(guest.name)}</div>
+                  <div class="text-xs font-bold text-muted-theme">
+                    ${isComing ? '🎉 Geliyor olarak seçildi' : isNotComing ? '😢 Gelemiyor olarak seçildi' : '⏳ Henüz yanıt seçilmedi'}
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  ${locked ? 'disabled' : ''}
+                  onclick="setDraftGuestStatus('${escapeHtml(guest.id)}', 'coming')"
+                  class="btn-comic flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold min-h-[42px] ${isComing ? 'bg-garden text-white' : 'bg-card-theme'}"
+                >
+                  Geliyorum 🎉
+                </button>
+                <button
+                  type="button"
+                  ${locked ? 'disabled' : ''}
+                  onclick="setDraftGuestStatus('${escapeHtml(guest.id)}', 'not_coming')"
+                  class="btn-comic flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold min-h-[42px] ${isNotComing ? 'bg-flagCoral text-white' : 'bg-card-theme'}"
+                >
+                  Gelemiyorum 😢
+                </button>
+                <button
+                  type="button"
+                  ${locked ? 'disabled' : ''}
+                  onclick="removeGuestFromActiveDraft('${escapeHtml(guest.id)}')"
+                  title="Bu kişiyi listeden çıkar"
+                  class="btn-comic bg-card-theme hover:bg-flagCoral hover:text-white px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold min-h-[42px]"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Kilit durumuna göre girişleri devre dışı bırak
+      const addInput = document.getElementById('newGuestNameInput');
+      const addBtn = document.getElementById('btnAddGuestToRsvp');
+      const noteInput = document.getElementById('rsvpNoteInput');
+      const saveBtn = document.getElementById('btnSaveRsvp');
+
+      addInput.disabled = locked;
+      addBtn.disabled = locked;
+      noteInput.disabled = locked;
+      saveBtn.disabled = locked;
+
+      if (document.activeElement !== noteInput) {
+        noteInput.value = state.localDraftNote;
+      }
+    }
+
+    const rsvpNoteEl = document.getElementById('rsvpNoteInput');
+    if (rsvpNoteEl) {
+      rsvpNoteEl.addEventListener('input', (e) => {
+        state.localDraftNote = e.target.value;
+        state.hasUnsavedChanges = true;
+      });
+    }
+
+    window.setDraftGuestStatus = function (guestId, status) {
+      if (state.settings.isLocked) return;
+      const g = state.localDraftGuests.find(x => x.id === guestId);
+      if (!g) return;
+      g.status = status;
+      state.hasUnsavedChanges = true;
+      playSound('pop');
+      renderGuestRsvpView();
+    };
+
+    window.addGuestToActiveInvite = function () {
+      if (state.settings.isLocked) return;
+      const input = document.getElementById('newGuestNameInput');
+      const name = input.value.trim();
+      if (!name) {
+        showToast('Lütfen eklemek istediğiniz kişinin adını yazın.', 'warn');
+        return;
+      }
+      state.localDraftGuests.push({
+        id: makeGuestId(),
+        name,
+        status: 'coming',
+        addedByGuest: true,
+      });
+      state.hasUnsavedChanges = true;
+      input.value = '';
+      playSound('pop');
+      renderGuestRsvpView();
+      showToast(`${name} listeye eklendi! Kaydetmeyi unutmayın ✨`, 'info');
+    };
+
+    window.removeGuestFromActiveDraft = function (guestId) {
+      if (state.settings.isLocked) return;
+      const target = state.localDraftGuests.find(x => x.id === guestId);
+      state.localDraftGuests = state.localDraftGuests.filter(x => x.id !== guestId);
+      state.hasUnsavedChanges = true;
+      playSound('pop');
+      renderGuestRsvpView();
+      if (target) showToast(`${target.name} listeden çıkarıldı. Kaydet butonuna basarak onaylayın.`, 'info');
+    };
+
+    window.saveActiveInviteRsvp = async function () {
+      if (state.settings.isLocked) {
+        showToast('Katılım listesi kilitli olduğu için değişiklik kaydedilemez.', 'warn');
+        return;
+      }
+      const activeInv = getActiveInviteObject();
+      if (!activeInv) return;
+
+      const btn = document.getElementById('btnSaveRsvp');
+      btn.disabled = true;
+      const originalHtml = btn.innerHTML;
+      btn.innerHTML = `<span>⏳</span><span>Kaydediliyor...</span>`;
+
+      try {
+        await saveInvitationToStore({
+          ...activeInv,
+          guests: state.localDraftGuests,
+          note: state.localDraftNote.trim(),
+        });
+        state.hasUnsavedChanges = false;
+        launchChampagneBurst();
+        launchRain(['🕶️', '😎', '✌️', '🎉', '💛', '💚'], 24);
+        showHeroSpeech('Yanıtınız ulaştı, çok teşekkürler! 💛🎉');
+        showToast('🎉 Yanıtınız başarıyla kaydedildi! 7 Temmuzda görüşürüz!', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Kaydedilirken bir sorun oluştu, lütfen tekrar deneyin.', 'error');
+      } finally {
+        btn.disabled = state.settings.isLocked;
+        btn.innerHTML = originalHtml;
+      }
+    };
+
+    /* ---------------------------------------------------------
+       ÇİFT YÖNETİM PANELİ GÜVENLİ GİRİŞ, İLK KURULUM & BRUTE-FORCE KORUMASI
+       --------------------------------------------------------- */
+    function isLoginLockedOut() {
+      return Date.now() < state.lockoutUntil;
+    }
+
+    function updateLockoutUI() {
+      const notice = document.getElementById('adminLockoutNotice');
+      const input = document.getElementById('adminLoginPasswordInput');
+      const btn = document.getElementById('btnAdminLoginSubmit');
+      if (!notice || !input || !btn) return;
+
+      const remainingMs = state.lockoutUntil - Date.now();
+      if (remainingMs > 0) {
+        const secs = Math.ceil(remainingMs / 1000);
+        notice.textContent = `⏳ Çok fazla başarısız deneme! Güvenlik için lütfen ${secs} saniye bekleyin.`;
+        notice.classList.remove('hidden');
+        input.disabled = true;
+        btn.disabled = true;
+      } else {
+        notice.classList.add('hidden');
+        input.disabled = false;
+        btn.disabled = false;
+        if (state.lockoutUntil > 0) {
+          state.lockoutUntil = 0;
+          state.failedAttempts = 0;
+        }
+        if (lockoutInterval) {
+          clearInterval(lockoutInterval);
+          lockoutInterval = null;
+        }
+      }
+    }
+
+    function startLockoutCountdown() {
+      updateLockoutUI();
+      if (lockoutInterval) clearInterval(lockoutInterval);
+      lockoutInterval = setInterval(updateLockoutUI, 500);
+    }
+
+    function showAuthModalView(mode) {
+      document.getElementById('adminAuthLoading').classList.toggle('hidden', mode !== 'loading');
+      document.getElementById('adminSetupView').classList.toggle('hidden', mode !== 'setup');
+      document.getElementById('adminLoginView').classList.toggle('hidden', mode !== 'login');
+    }
+
+    window.openAdminGate = async function () {
+      playSound('pop');
+      if (state.adminUnlocked) {
+        document.getElementById('adminDashboardModal').classList.remove('hidden');
+        renderAdminDashboard();
+        return;
+      }
+
+      document.getElementById('adminAuthModal').classList.remove('hidden');
+      document.getElementById('adminSetupError').classList.add('hidden');
+      document.getElementById('adminLoginError').classList.add('hidden');
+
+      // Firestore'dan güncel authMeta durumunu kesinleştir
+      if (!state.authLoaded && state.firebaseReady && state.user) {
+        showAuthModalView('loading');
+        try {
+          const snap = await getDoc(authMetaDocRef());
+          state.authLoaded = true;
+          if (snap.exists() && snap.data()?.hash && snap.data()?.salt) {
+            state.authMeta = snap.data();
+          } else {
+            state.authMeta = null;
+          }
+        } catch (e) {
+          state.authLoaded = true;
+        }
+      }
+
+      const hasPassword = Boolean(state.authMeta && state.authMeta.hash && state.authMeta.salt);
+      if (!hasPassword) {
+        // İlk Kurulum Akışı
+        document.getElementById('setupPasswordInput').value = '';
+        document.getElementById('setupPasswordConfirmInput').value = '';
+        showAuthModalView('setup');
+        setTimeout(() => document.getElementById('setupPasswordInput').focus(), 80);
+      } else {
+        // Normal Şifre Giriş Akışı
+        document.getElementById('adminLoginPasswordInput').value = '';
+        showAuthModalView('login');
+        if (isLoginLockedOut()) {
+          startLockoutCountdown();
+        } else {
+          updateLockoutUI();
+          setTimeout(() => document.getElementById('adminLoginPasswordInput').focus(), 80);
+        }
+      }
+    };
+
+    window.closeAdminAuthModal = function () {
+      document.getElementById('adminAuthModal').classList.add('hidden');
+    };
+
+    window.submitAdminSetup = async function (ev) {
+      ev.preventDefault();
+      const pwInput = document.getElementById('setupPasswordInput');
+      const confirmInput = document.getElementById('setupPasswordConfirmInput');
+      const errEl = document.getElementById('adminSetupError');
+      const btn = document.getElementById('btnAdminSetupSubmit');
+
+      const pw = pwInput.value;
+      const confirmPw = confirmInput.value;
+
+      const strengthError = validatePasswordStrength(pw);
+      if (strengthError) {
+        errEl.textContent = strengthError;
+        errEl.classList.remove('hidden');
+        playSound('boing');
+        return;
+      }
+      if (pw !== confirmPw) {
+        errEl.textContent = 'Girdiğiniz iki şifre birbiriyle eşleşmiyor.';
+        errEl.classList.remove('hidden');
+        playSound('boing');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      const origText = btn.textContent;
+      btn.textContent = 'Şifreleniyor... 🔐';
+
+      try {
+        const salt = generateRandomSaltHex(16);
+        const hash = await derivePasswordHashHex(pw, salt, PBKDF2_ITERATIONS);
+        await saveAuthMetaToStore({ hash, salt });
+
+        pwInput.value = '';
+        confirmInput.value = '';
+        state.adminUnlocked = true;
+        document.getElementById('adminAuthModal').classList.add('hidden');
+        document.getElementById('adminDashboardModal').classList.remove('hidden');
+        playSound('chime');
+        showToast('🛡️ Çift paneli şifreniz güvenle oluşturuldu!', 'success');
+        renderAdminDashboard();
+      } catch (err) {
+        errEl.textContent = err.message || 'Şifre kaydedilirken bir hata oluştu.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    };
+
+    window.submitAdminLogin = async function (ev) {
+      ev.preventDefault();
+      const input = document.getElementById('adminLoginPasswordInput');
+      const errEl = document.getElementById('adminLoginError');
+      const btn = document.getElementById('btnAdminLoginSubmit');
+
+      if (isLoginLockedOut()) {
+        startLockoutCountdown();
+        return;
+      }
+      if (!state.authMeta || !state.authMeta.hash || !state.authMeta.salt) {
+        showAuthModalView('setup');
+        return;
+      }
+
+      const entered = input.value;
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      const origText = btn.textContent;
+      btn.textContent = 'Doğrulanıyor... 🔐';
+
+      try {
+        const derivedHex = await derivePasswordHashHex(
+          entered,
+          state.authMeta.salt,
+          state.authMeta.iterations || PBKDF2_ITERATIONS
+        );
+        const isValid = constantTimeEqualHex(derivedHex, state.authMeta.hash);
+
+        if (isValid) {
+          state.failedAttempts = 0;
+          state.lockoutUntil = 0;
+          state.adminUnlocked = true;
+          input.value = '';
+          document.getElementById('adminAuthModal').classList.add('hidden');
+          document.getElementById('adminDashboardModal').classList.remove('hidden');
+          playSound('chime');
+          renderAdminDashboard();
+        } else {
+          state.failedAttempts += 1;
+          input.value = '';
+          playSound('boing');
+          if (state.failedAttempts >= MAX_FAILED_ATTEMPTS) {
+            state.lockoutUntil = Date.now() + LOCKOUT_DURATION_MS;
+            errEl.classList.add('hidden');
+            startLockoutCountdown();
+          } else {
+            const left = MAX_FAILED_ATTEMPTS - state.failedAttempts;
+            errEl.textContent = `Hatalı şifre! Kalan deneme hakkı: ${left}`;
+            errEl.classList.remove('hidden');
+          }
+        }
+      } catch (err) {
+        errEl.textContent = err.message || 'Doğrulama sırasında bir hata oluştu.';
+        errEl.classList.remove('hidden');
+      } finally {
+        if (!isLoginLockedOut()) {
+          btn.disabled = false;
+        }
+        btn.textContent = origText;
+      }
+    };
+
+    window.closeAdminDashboard = function () {
+      document.getElementById('adminDashboardModal').classList.add('hidden');
+    };
+
+    window.switchAdminTab = function (tab) {
+      state.adminTab = tab;
+      ['invites', 'guests', 'settings'].forEach(t => {
+        document.getElementById(`adminTab${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tabBtn${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        if (t === tab) {
+          btn.classList.add('bg-garden', 'text-white');
+          btn.classList.remove('bg-soft-theme');
+        } else {
+          btn.classList.remove('bg-garden', 'text-white');
+          btn.classList.add('bg-soft-theme');
+        }
+      });
+      renderAdminDashboard();
+    };
+
+    window.toggleWeddingLock = async function () {
+      try {
+        const nextLock = !state.settings.isLocked;
+        await saveSettingsToStore({ isLocked: nextLock });
+        playSound('pop');
+        showToast(
+          nextLock
+            ? '🔒 Katılım değişiklikleri kilitlendi!'
+            : '🔓 Kilit açıldı, davetliler tekrar güncelleme yapabilir!',
+          nextLock ? 'warn' : 'success'
+        );
+      } catch (e) {
+        showToast('Kilit durumu güncellenemedi.', 'error');
+      }
+    };
+
+    window.saveLockMessage = async function () {
+      const val = document.getElementById('adminLockMessageInput').value.trim();
+      if (!val) {
+        showToast('Kilit mesajı boş olamaz.', 'warn');
+        return;
+      }
+      await saveSettingsToStore({ lockMessage: val });
+      playSound('pop');
+      showToast('Kilit mesajı güncellendi! 💾', 'success');
+    };
+
+    window.saveNewAdminPassword = async function (ev) {
+      ev.preventDefault();
+      const curEl = document.getElementById('adminCurrentPasswordInput');
+      const newEl = document.getElementById('adminNewPasswordInput');
+      const confEl = document.getElementById('adminNewPasswordConfirmInput');
+      const errEl = document.getElementById('adminChangePwError');
+      const btn = document.getElementById('btnChangePwSubmit');
+
+      errEl.classList.add('hidden');
+
+      if (!state.authMeta || !state.authMeta.hash || !state.authMeta.salt) {
+        errEl.textContent = 'Kayıtlı şifre bilgisi bulunamadı.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const currentPw = curEl.value;
+      const newPw = newEl.value;
+      const confirmPw = confEl.value;
+
+      const strengthError = validatePasswordStrength(newPw);
+      if (strengthError) {
+        errEl.textContent = strengthError;
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (newPw !== confirmPw) {
+        errEl.textContent = 'Yeni şifreler birbiriyle eşleşmiyor.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      const origText = btn.textContent;
+      btn.textContent = 'Güncelleniyor... 🔐';
+
+      try {
+        const curHash = await derivePasswordHashHex(
+          currentPw,
+          state.authMeta.salt,
+          state.authMeta.iterations || PBKDF2_ITERATIONS
+        );
+        if (!constantTimeEqualHex(curHash, state.authMeta.hash)) {
+          errEl.textContent = 'Mevcut şifreniz hatalı.';
+          errEl.classList.remove('hidden');
+          playSound('boing');
+          return;
+        }
+
+        const newSalt = generateRandomSaltHex(16);
+        const newHash = await derivePasswordHashHex(newPw, newSalt, PBKDF2_ITERATIONS);
+        await saveAuthMetaToStore({ hash: newHash, salt: newSalt });
+
+        curEl.value = '';
+        newEl.value = '';
+        confEl.value = '';
+        playSound('chime');
+        showToast('🔐 Çift paneli şifreniz yeni salt & PBKDF2 ile güncellendi!', 'success');
+      } catch (err) {
+        errEl.textContent = err.message || 'Şifre güncellenirken hata oluştu.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    };
+
+    // Yeni davetiye taslak kişi ekleme
+    window.addDraftGuestForNewInvite = function () {
+      const input = document.getElementById('newInviteGuestDraft');
+      const name = input.value.trim();
+      if (!name) return;
+      state.newInviteDraftGuests.push(name);
+      input.value = '';
+      input.focus();
+      renderNewInviteGuestChips();
+    };
+
+    window.removeDraftGuestForNewInvite = function (idx) {
+      state.newInviteDraftGuests.splice(idx, 1);
+      renderNewInviteGuestChips();
+    };
+
+    function renderNewInviteGuestChips() {
+      const wrap = document.getElementById('newInviteGuestChips');
+      if (state.newInviteDraftGuests.length === 0) {
+        wrap.innerHTML = `<span class="text-xs text-muted-theme italic">Henüz kişi eklenmedi...</span>`;
+        return;
+      }
+      wrap.innerHTML = state.newInviteDraftGuests.map((name, i) => `
+        <span class="inline-flex items-center gap-1.5 bg-card-theme border-2 border-theme rounded-full px-3 py-1 text-xs font-extrabold">
+          <span>${escapeHtml(name)}</span>
+          <button type="button" onclick="removeDraftGuestForNewInvite(${i})" class="text-flagCoral hover:scale-125 transition">✕</button>
+        </span>
+      `).join('');
+    }
+
+    window.createNewInvitation = async function () {
+      const titleEl = document.getElementById('newInviteTitle');
+      const customCodeEl = document.getElementById('newInviteCustomCode');
+      const draftInput = document.getElementById('newInviteGuestDraft');
+
+      // Eğer kullanıcı kişi yazıp "+ Ekle"ye basmayı unuttuysa otomatik ekle
+      if (draftInput.value.trim()) {
+        state.newInviteDraftGuests.push(draftInput.value.trim());
+        draftInput.value = '';
+      }
+
+      const title = titleEl.value.trim();
+      if (!title) {
+        showToast('Lütfen davetiye başlığı girin (örn: Arslan Ailesi).', 'warn');
+        return;
+      }
+      if (state.newInviteDraftGuests.length === 0) {
+        showToast('Lütfen davetiyeye en az bir kişi adı ekleyin.', 'warn');
+        return;
+      }
+
+      const code = generateUniqueCode(title, customCodeEl.value.trim());
+      const newInv = {
+        code,
+        title,
+        guests: state.newInviteDraftGuests.map(name => ({
+          id: makeGuestId(),
+          name,
+          status: 'pending',
+          addedByGuest: false,
+        })),
+        note: '',
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+      };
+
+      try {
+        await saveInvitationToStore(newInv);
+        titleEl.value = '';
+        customCodeEl.value = '';
+        state.newInviteDraftGuests = [];
+        renderNewInviteGuestChips();
+        playSound('chime');
+        showToast(`💌 "${title}" davetiyesi oluşturuldu! (Kod: ${code})`, 'success');
+      } catch (e) {
+        showToast('Davetiye oluşturulurken hata oluştu.', 'error');
+      }
+    };
+
+    // Davetiye linki kopyalama & WhatsApp paylaşımı
+    window.copyInviteLink = function (code) {
+      const url = getInviteShareUrl(code);
+      copyTextToClipboard(url, `Davetiye linki kopyalandı! (${code}) 📋`);
+    };
+
+    window.shareInviteWhatsApp = function (code) {
+      const inv = state.invitations.find(i => i.code === code);
+      if (!inv) return;
+      const url = getInviteShareUrl(code);
+      const msg =
+        `Merhaba sevgili ${inv.title}! 🌿✨\n\n` +
+        `Sanem & Barış'ın 7 Temmuz'da Mio Giardino Aden Bahçe'de gerçekleşecek düğününe davetlisiniz! 💍😎✌️\n` +
+        `Saat 18:30'da bahçede buluşuyoruz, 19:30'da nikah seremonimiz var.\n\n` +
+        `Size özel davetiyenizi açıp katılım durumunuzu buradan bildirebilirsiniz:\n${url}\n` +
+        `(Davetiye Kodunuz: ${inv.code})`;
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    };
+
+    // Davetiye içi düzenleme ve silme (browser confirm() YOK!)
+    window.toggleEditInvite = function (code) {
+      state.editingInviteCode = state.editingInviteCode === code ? null : code;
+      state.confirmDeleteCode = null;
+      renderAdminInvites();
+    };
+
+    window.requestDeleteInvite = function (code) {
+      state.confirmDeleteCode = code;
+      renderAdminInvites();
+    };
+
+    window.cancelDeleteInvite = function () {
+      state.confirmDeleteCode = null;
+      renderAdminInvites();
+    };
+
+    window.confirmDeleteInvite = async function (code) {
+      await deleteInvitationFromStore(code);
+      state.confirmDeleteCode = null;
+      if (state.activeCode === code) window.clearActiveInvite();
+      playSound('pop');
+      showToast('Davetiye silindi.', 'info');
+    };
+
+    window.adminAddGuestToInvite = async function (code) {
+      const input = document.getElementById(`editAddGuest_${code}`);
+      if (!input) return;
+      const name = input.value.trim();
+      if (!name) return;
+      const inv = state.invitations.find(i => i.code === code);
+      if (!inv) return;
+      const updatedGuests = [...inv.guests, { id: makeGuestId(), name, status: 'pending', addedByGuest: false }];
+      await saveInvitationToStore({ ...inv, guests: updatedGuests });
+      input.value = '';
+      playSound('pop');
+      showToast(`${name} eklendi.`, 'success');
+    };
+
+    window.adminRemoveGuestFromInvite = async function (code, guestId) {
+      const inv = state.invitations.find(i => i.code === code);
+      if (!inv) return;
+      const updatedGuests = inv.guests.filter(g => g.id !== guestId);
+      await saveInvitationToStore({ ...inv, guests: updatedGuests });
+      playSound('pop');
+    };
+
+    window.adminSetGuestStatus = async function (code, guestId, status) {
+      const inv = state.invitations.find(i => i.code === code);
+      if (!inv) return;
+      const updatedGuests = inv.guests.map(g => g.id === guestId ? { ...g, status } : g);
+      await saveInvitationToStore({ ...inv, guests: updatedGuests });
+      playSound('pop');
+    };
+
+    window.adminUpdateInviteTitle = async function (code) {
+      const input = document.getElementById(`editTitle_${code}`);
+      if (!input) return;
+      const title = input.value.trim();
+      if (!title) return;
+      const inv = state.invitations.find(i => i.code === code);
+      if (!inv) return;
+      await saveInvitationToStore({ ...inv, title });
+      showToast('Davetiye başlığı güncellendi.', 'success');
+    };
+
+    function renderAdminInvites() {
+      const container = document.getElementById('adminInviteList');
+      const search = (document.getElementById('adminInviteSearch')?.value || '').trim().toLowerCase();
+
+      const filtered = state.invitations.filter(inv => {
+        if (!search) return true;
+        return inv.title.toLowerCase().includes(search) ||
+               inv.code.toLowerCase().includes(search) ||
+               inv.guests.some(g => g.name.toLowerCase().includes(search));
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="story-soft p-6 text-center text-sm text-muted-theme font-bold">Gösterilecek davetiye bulunamadı.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(inv => {
+        const coming = inv.guests.filter(g => g.status === 'coming').length;
+        const notComing = inv.guests.filter(g => g.status === 'not_coming').length;
+        const pending = inv.guests.length - coming - notComing;
+        const isEditing = state.editingInviteCode === inv.code;
+        const isDeleting = state.confirmDeleteCode === inv.code;
+
+        return `
+          <div class="story-soft p-4 space-y-3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h4 class="font-display text-lg font-bold">${escapeHtml(inv.title)}</h4>
+                  <span class="bg-card-theme border border-theme px-2.5 py-0.5 rounded-lg text-xs font-extrabold">${escapeHtml(inv.code)}</span>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-1 text-xs font-extrabold">
+                  <span class="text-garden">🎉 ${coming} Geliyor</span>
+                  <span class="text-flagCoral">😢 ${notComing} Gelemiyor</span>
+                  <span class="text-amber-600">⏳ ${pending} Bekliyor</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  ${inv.guests.map(g => {
+                    const cls = g.status === 'coming' ? 'bg-garden/20 text-garden border-garden/40'
+                              : g.status === 'not_coming' ? 'bg-flagCoral/15 text-flagCoral border-flagCoral/40 line-through'
+                              : 'bg-card-theme text-muted-theme border-theme/30';
+                    return `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${cls}">${escapeHtml(g.name)}</span>`;
+                  }).join('')}
+                </div>
+                ${inv.note ? `<p class="text-xs italic text-muted-theme mt-2 bg-card-theme/80 rounded-xl px-3 py-1.5 border border-theme/20">💬 “${escapeHtml(inv.note)}”</p>` : ''}
+              </div>
+
+              <!-- Aksiyon Butonları -->
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                <button onclick="copyInviteLink('${escapeHtml(inv.code)}')" class="btn-comic bg-card-theme px-3 py-1.5 rounded-xl text-xs font-extrabold">📋 Linki Kopyala</button>
+                <button onclick="shareInviteWhatsApp('${escapeHtml(inv.code)}')" class="btn-comic bg-garden text-white px-3 py-1.5 rounded-xl text-xs font-extrabold">💬 WhatsApp</button>
+                <button onclick="openInviteByCode('${escapeHtml(inv.code)}', true)" class="btn-comic bg-bulbYellow text-suitNavy px-3 py-1.5 rounded-xl text-xs font-extrabold">👁️ Önizle</button>
+                <button onclick="toggleEditInvite('${escapeHtml(inv.code)}')" class="btn-comic bg-flagSky text-white px-3 py-1.5 rounded-xl text-xs font-extrabold">${isEditing ? 'Kapat' : '✏️ Düzenle'}</button>
+                ${isDeleting
+                  ? `<button onclick="confirmDeleteInvite('${escapeHtml(inv.code)}')" class="btn-comic bg-flagCoral text-white px-3 py-1.5 rounded-xl text-xs font-extrabold">Evet, Sil!</button>
+                     <button onclick="cancelDeleteInvite()" class="btn-comic bg-card-theme px-2.5 py-1.5 rounded-xl text-xs font-bold">Vazgeç</button>`
+                  : `<button onclick="requestDeleteInvite('${escapeHtml(inv.code)}')" class="btn-comic bg-card-theme text-flagCoral px-2.5 py-1.5 rounded-xl text-xs font-extrabold" title="Davetiyeyi Sil">🗑️</button>`
+                }
+              </div>
+            </div>
+
+            <!-- Satır İçi Düzenleme Paneli -->
+            ${isEditing ? `
+              <div class="pt-3 border-t-2 border-dashed border-theme/30 space-y-3">
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input id="editTitle_${escapeHtml(inv.code)}" type="text" value="${escapeHtml(inv.title)}" class="flex-1 bg-card-theme border-2 border-theme rounded-xl px-3 py-1.5 text-sm font-bold" />
+                  <button onclick="adminUpdateInviteTitle('${escapeHtml(inv.code)}')" class="btn-comic bg-suitNavy text-paper px-4 py-1.5 rounded-xl text-xs font-bold">Başlığı Güncelle</button>
+                </div>
+
+                <div class="space-y-2">
+                  ${inv.guests.map(g => `
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-card-theme border border-theme/30 rounded-xl px-3 py-2">
+                      <span class="font-bold text-sm">${escapeHtml(g.name)}</span>
+                      <div class="flex items-center gap-1.5">
+                        <button onclick="adminSetGuestStatus('${escapeHtml(inv.code)}','${escapeHtml(g.id)}','coming')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border ${g.status==='coming' ? 'bg-garden text-white border-suitNavy' : 'bg-soft-theme'}">Geliyor</button>
+                        <button onclick="adminSetGuestStatus('${escapeHtml(inv.code)}','${escapeHtml(g.id)}','not_coming')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border ${g.status==='not_coming' ? 'bg-flagCoral text-white border-suitNavy' : 'bg-soft-theme'}">Gelemiyor</button>
+                        <button onclick="adminSetGuestStatus('${escapeHtml(inv.code)}','${escapeHtml(g.id)}','pending')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border ${g.status==='pending' ? 'bg-bulbYellow text-suitNavy border-suitNavy' : 'bg-soft-theme'}">Bekliyor</button>
+                        <button onclick="adminRemoveGuestFromInvite('${escapeHtml(inv.code)}','${escapeHtml(g.id)}')" class="px-2 py-1 rounded-lg text-xs font-extrabold text-flagCoral hover:bg-flagCoral hover:text-white transition">✕</button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div class="flex gap-2">
+                  <input id="editAddGuest_${escapeHtml(inv.code)}" type="text" placeholder="Bu davetiyeye yeni kişi ekle..."
+                         class="flex-1 bg-card-theme border-2 border-theme rounded-xl px-3 py-1.5 text-sm font-bold"
+                         onkeydown="if(event.key==='Enter'){event.preventDefault(); adminAddGuestToInvite('${escapeHtml(inv.code)}');}" />
+                  <button onclick="adminAddGuestToInvite('${escapeHtml(inv.code)}')" class="btn-comic bg-garden text-white px-4 py-1.5 rounded-xl text-xs font-bold">+ Kişi Ekle</button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // SEKME 2: TÜM KATILIMCI LİSTESİ
+    window.setGuestFilter = function (filter) {
+      state.guestFilter = filter;
+      const map = { all: 'filterAll', coming: 'filterComing', not_coming: 'filterNotComing', pending: 'filterPending' };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (k === filter) {
+          el.classList.add('bg-suitNavy', 'text-paper');
+          el.classList.remove('bg-soft-theme');
+        } else {
+          el.classList.remove('bg-suitNavy', 'text-paper');
+          el.classList.add('bg-soft-theme');
+        }
+      });
+      renderAdminAllGuests();
+    };
+
+    function getFlatGuestList() {
+      const flat = [];
+      state.invitations.forEach(inv => {
+        inv.guests.forEach(g => {
+          flat.push({
+            ...g,
+            inviteCode: inv.code,
+            inviteTitle: inv.title,
+          });
+        });
+      });
+      return flat;
+    }
+
+    window.adminQuickAddGuest = async function () {
+      const code = document.getElementById('quickAddInviteSelect').value;
+      const nameEl = document.getElementById('quickAddGuestName');
+      const status = document.getElementById('quickAddGuestStatus').value;
+      const name = nameEl.value.trim();
+      if (!code || !name) {
+        showToast('Lütfen bir davetiye seçin ve kişi adını girin.', 'warn');
+        return;
+      }
+      const inv = state.invitations.find(i => i.code === code);
+      if (!inv) return;
+      const updated = [...inv.guests, { id: makeGuestId(), name, status, addedByGuest: false }];
+      await saveInvitationToStore({ ...inv, guests: updated });
+      nameEl.value = '';
+      playSound('pop');
+      showToast(`${name} (${inv.title}) listeye eklendi!`, 'success');
+    };
+
+    function renderAdminAllGuests() {
+      const select = document.getElementById('quickAddInviteSelect');
+      if (select) {
+        const currentVal = select.value;
+        select.innerHTML = state.invitations.length
+          ? state.invitations.map(i => `<option value="${escapeHtml(i.code)}">${escapeHtml(i.title)}</option>`).join('')
+          : `<option value="">Önce davetiye oluşturun</option>`;
+        if (currentVal && state.invitations.some(i => i.code === currentVal)) select.value = currentVal;
+      }
+
+      const search = (document.getElementById('adminGuestSearch')?.value || '').trim().toLowerCase();
+      const flat = getFlatGuestList().filter(item => {
+        if (state.guestFilter !== 'all' && item.status !== state.guestFilter) return false;
+        if (search) {
+          return item.name.toLowerCase().includes(search) || item.inviteTitle.toLowerCase().includes(search);
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById('adminAllGuestsList');
+      if (flat.length === 0) {
+        listEl.innerHTML = `<div class="story-soft p-6 text-center text-sm text-muted-theme font-bold">Bu filtreye uygun katılımcı yok.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = flat.map((item, idx) => `
+        <div class="story-soft px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-xs font-extrabold text-muted-theme w-6">${idx + 1}.</span>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-sm sm:text-base truncate">${escapeHtml(item.name)}</div>
+              <div class="text-xs font-bold text-muted-theme">${escapeHtml(item.inviteTitle)} <span class="opacity-60">(${escapeHtml(item.inviteCode)})</span></div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="adminSetGuestStatus('${escapeHtml(item.inviteCode)}','${escapeHtml(item.id)}','coming')"
+                    class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border-2 transition ${item.status==='coming' ? 'bg-garden text-white border-suitNavy' : 'bg-card-theme border-theme/30'}">
+              Geliyor 🎉
+            </button>
+            <button onclick="adminSetGuestStatus('${escapeHtml(item.inviteCode)}','${escapeHtml(item.id)}','not_coming')"
+                    class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border-2 transition ${item.status==='not_coming' ? 'bg-flagCoral text-white border-suitNavy' : 'bg-card-theme border-theme/30'}">
+              Gelemiyor 😢
+            </button>
+            <button onclick="adminSetGuestStatus('${escapeHtml(item.inviteCode)}','${escapeHtml(item.id)}','pending')"
+                    class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border-2 transition ${item.status==='pending' ? 'bg-bulbYellow text-suitNavy border-suitNavy' : 'bg-card-theme border-theme/30'}">
+              Bekliyor
+            </button>
+            <button onclick="adminRemoveGuestFromInvite('${escapeHtml(item.inviteCode)}','${escapeHtml(item.id)}')"
+                    class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold text-flagCoral bg-card-theme border border-theme/30 hover:bg-flagCoral hover:text-white transition" title="Çıkar">
+              ✕
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+    window.renderAdminInvites = renderAdminInvites;
+    window.renderAdminAllGuests = renderAdminAllGuests;
+
+    window.copyGuestListText = function () {
+      const flat = getFlatGuestList();
+      const statusLabels = { coming: 'Geliyor', not_coming: 'Gelemiyor', pending: 'Bekliyor' };
+      const comingCount = flat.filter(x => x.status === 'coming').length;
+      const lines = [
+        `Sanem & Barış Düğün Katılımcı Listesi (7 Temmuz - Mio Giardino Aden Bahçe)`,
+        `Toplam: ${flat.length} | Kesin Geliyor: ${comingCount}`,
+        `----------------------------------------`,
+        ...flat.map((x, i) => `${i + 1}. ${x.name} [${x.inviteTitle}] — ${statusLabels[x.status] || 'Bekliyor'}`)
+      ];
+      copyTextToClipboard(lines.join('\n'), 'Tüm katılımcı listesi kopyalandı! 📋');
+    };
+
+    window.downloadGuestListCSV = function () {
+      const flat = getFlatGuestList();
+      const statusLabels = { coming: 'Geliyor', not_coming: 'Gelemiyor', pending: 'Bekliyor' };
+      const rows = [
+        ['Sıra', 'Ad Soyad', 'Davetiye Grubu', 'Davetiye Kodu', 'Durum'],
+        ...flat.map((x, i) => [
+          i + 1,
+          x.name,
+          x.inviteTitle,
+          x.inviteCode,
+          statusLabels[x.status] || 'Bekliyor'
+        ])
+      ];
+      const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sanem-baris-katilimci-listesi.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      playSound('pop');
+      showToast('📥 CSV dosyası indirildi!', 'success');
+    };
+
+    function renderAdminDashboard() {
+      const flat = getFlatGuestList();
+      document.getElementById('statTotalInvites').textContent = state.invitations.length;
+      document.getElementById('statTotalGuests').textContent = flat.length;
+      document.getElementById('statComing').textContent = flat.filter(g => g.status === 'coming').length;
+      document.getElementById('statNotComing').textContent = flat.filter(g => g.status === 'not_coming').length;
+      document.getElementById('statPending').textContent = flat.filter(g => g.status === 'pending').length;
+
+      // Kilit çubuğu
+      const locked = state.settings.isLocked;
+      document.getElementById('adminLockStatusIcon').textContent = locked ? '🔒' : '🔓';
+      const badge = document.getElementById('adminLockBadge');
+      badge.textContent = locked ? 'Kilitli' : 'Açık';
+      badge.className = `text-xs px-2.5 py-0.5 rounded-full font-extrabold ${locked ? 'bg-flagCoral text-white' : 'bg-garden text-white'}`;
+
+      const toggleBtn = document.getElementById('btnAdminToggleLock');
+      toggleBtn.textContent = locked ? '🔓 Kilidi Aç' : '🔒 Katılımı Kilitle';
+      toggleBtn.className = `btn-comic w-full md:w-auto px-5 py-2.5 rounded-xl font-display font-bold text-sm shrink-0 ${locked ? 'bg-garden text-white' : 'bg-flagCoral text-white'}`;
+
+      const lockMsgInput = document.getElementById('adminLockMessageInput');
+      if (lockMsgInput && document.activeElement !== lockMsgInput) {
+        lockMsgInput.value = state.settings.lockMessage || DEFAULT_LOCK_MSG;
+      }
+
+      renderAdminInvites();
+      renderAdminAllGuests();
+    }
+
+    function renderAllViews() {
+      renderGuestRsvpView();
+      if (!document.getElementById('adminDashboardModal').classList.contains('hidden')) {
+        renderAdminDashboard();
+      }
+    }
+
+    /* ---------------------------------------------------------
+       BAŞLATMA (INIT)
+       --------------------------------------------------------- */
+    function bootstrapApp() {
+      initStringLights();
+      renderAmbientParticles();
+      startCountdown();
+
+      // URL'de ?davet=KOD varsa otomatik aç
+      const initialCode = readCodeFromUrl();
+      if (initialCode) {
+        state.activeCode = initialCode;
+      }
+
+      initFirebase();
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', bootstrapApp);
+    } else {
+      bootstrapApp();
+    }
+  </script>
+</body>
+</html>
